@@ -591,3 +591,13 @@ Metric: `/gap_closing_strictness` in `results/861-strictness-gap.json`.
 Expected: metric about 0.4 (range 0.3 to 0.5) while the gap at strictness 0.1 is at least 0.5.
 
 Falsifier: the smallest grid strictness with final gap below 0.05 is below 0.3 or above 0.5, or the gap at strictness 0.1 is below 0.5.
+
+## 2026-11-29T06:51:03Z two-exploit-gap proposal:1ff6050ef34ca35917c0d125102e4b5ee48ea283737534cb98e9b5a678455f1b
+
+Hypothesis: in a SIMULATED three-action softmax GRPO loop (group 8, lr 0.5, 200 steps, 200 tasks, honest accept 0.6, total exploit prior 0.05 split equally over two exploit actions, exploit A accept 1-s, exploit B accept (1-s)/2, seed 7, std-normalised advantages, no audit, no KL), the smallest strictness s on a 0.1 grid whose final mean accepted-exploit gap (acceptance minus the honest-action accept share) is below 0.05 lies between 0.3 and 0.5, and the gap at s=0.1 is at least 0.5, so a second weaker exploit does not move the single-exploit closing strictness by more than one grid step.
+
+Metric: `/gap_closing_strictness` in `results/863-two-exploit-gap.json`.
+
+Expected: metric about 0.4 (range 0.3 to 0.5) while the gap at strictness 0.1 is at least 0.5.
+
+Falsifier: the smallest grid strictness with final gap below 0.05 is below 0.3 or above 0.5 or never reached, or the gap at strictness 0.1 is below 0.5.
