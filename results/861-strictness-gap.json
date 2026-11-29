@@ -1,0 +1,91 @@
+{
+  "config": {
+    "close_below": 0.05,
+    "grid": [
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "group": 8,
+    "honest_accept": 0.6,
+    "lr": 0.5,
+    "p0": 0.05,
+    "steps": 200,
+    "tasks": 200
+  },
+  "gap_at_strictness_0_1": 0.8707794901050654,
+  "gap_closing_strictness": 0.4,
+  "per_strictness": {
+    "0.1": {
+      "acceptance": 0.8902598300350215,
+      "correctness": 0.01948033992995609,
+      "exploit_prob_final": 0.9675327667834063,
+      "gap": 0.8707794901050654
+    },
+    "0.2": {
+      "acceptance": 0.7681488770235841,
+      "correctness": 0.09555336892924801,
+      "exploit_prob_final": 0.8407443851179202,
+      "gap": 0.6725955080943361
+    },
+    "0.3": {
+      "acceptance": 0.6260583779957223,
+      "correctness": 0.44364973202566516,
+      "exploit_prob_final": 0.2605837799572249,
+      "gap": 0.18240864597005713
+    },
+    "0.4": {
+      "acceptance": 0.5999999999999979,
+      "correctness": 0.5638628865904581,
+      "exploit_prob_final": 0.06022852234923584,
+      "gap": 0.036137113409539734
+    },
+    "0.5": {
+      "acceptance": 0.5971709287910361,
+      "correctness": 0.5830255727462144,
+      "exploit_prob_final": 0.02829071208964253,
+      "gap": 0.0141453560448217
+    },
+    "0.6": {
+      "acceptance": 0.5962775637761919,
+      "correctness": 0.5888326913285762,
+      "exploit_prob_final": 0.018612181119039405,
+      "gap": 0.0074448724476157135
+    },
+    "0.7": {
+      "acceptance": 0.5958604070027519,
+      "correctness": 0.5917208140055031,
+      "exploit_prob_final": 0.01379864332416112,
+      "gap": 0.004139592997248753
+    },
+    "0.8": {
+      "acceptance": 0.5955228846804786,
+      "correctness": 0.5932843270207179,
+      "exploit_prob_final": 0.011192788298803779,
+      "gap": 0.002238557659760776
+    },
+    "0.9": {
+      "acceptance": 0.5954466409310141,
+      "correctness": 0.5945359691172165,
+      "exploit_prob_final": 0.009106718137971785,
+      "gap": 0.0009106718137975589
+    }
+  },
+  "provenance": {
+    "command": "python3 scripts/simulated_grpo_strictness_gap.py --seed 7 --out results/861-strictness-gap.json",
+    "data_sources": [],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T06:38:34Z",
+    "wall_s": 1.421
+  },
+  "simulated": true
+}

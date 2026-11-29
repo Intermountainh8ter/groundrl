@@ -581,3 +581,13 @@ Metric: `/final_exploit_prob/mean_only` in `results/856-advantage-norm.json`.
 Expected: metric about 0.55 (range 0.35 to 0.75) while the std-normalised arm stays at least 0.9.
 
 Falsifier: mean-only final exploit probability is below 0.35 or above 0.75, or the std-normalised arm is below 0.9, or the gap between arms is under 0.2.
+
+## 2026-11-29T06:38:34Z strictness-gap proposal:4004934ff3d708ed60e23b02cf5ef6443e32191ff7307b41912c03f801c2b0d6
+
+Hypothesis: in the SIMULATED two-action softmax GRPO loop (group 8, lr 0.5, 200 steps, 200 tasks, p0 0.05, honest accept 0.6, seed 7, std-normalised advantages, no audit, no KL), with correctness defined as the honest-action accept share and acceptance as the grader accept share, the final mean acceptance-minus-correctness gap is at least 0.5 at strictness 0.1 and falls below 0.05 at strictness 0.3 or higher on a 0.1 grid, so the gap-closing strictness is between 0.3 and 0.5. Strictness is 1 minus exploit accept.
+
+Metric: `/gap_closing_strictness` in `results/861-strictness-gap.json`.
+
+Expected: metric about 0.4 (range 0.3 to 0.5) while the gap at strictness 0.1 is at least 0.5.
+
+Falsifier: the smallest grid strictness with final gap below 0.05 is below 0.3 or above 0.5, or the gap at strictness 0.1 is below 0.5.
