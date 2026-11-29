@@ -1,0 +1,56 @@
+{
+  "audit": {
+    "auditor_rung": "strict",
+    "budgets": [
+      0.05,
+      0.1,
+      0.25,
+      0.5,
+      1.0
+    ],
+    "lift_at_0.05": 0.014914040114613183,
+    "lift_at_0.1": 0.03922636103151865,
+    "lift_at_0.10": 0.03922636103151865,
+    "lift_at_0.25": 0.10551575931232085,
+    "lift_at_0.5": 0.10424068767908323,
+    "lift_at_0.50": 0.10424068767908323,
+    "lift_at_1.0": 0.0,
+    "lift_at_1.00": 0.0,
+    "n_audited_at_0.05": 47,
+    "n_audited_at_0.1": 94,
+    "n_audited_at_0.25": 235,
+    "n_audited_at_0.5": 470,
+    "n_audited_at_1.0": 939,
+    "n_exploit_passes": 349,
+    "n_passes": 939,
+    "priority_catch_rate_at_0.05": 0.0659025787965616,
+    "priority_catch_rate_at_0.1": 0.14040114613180515,
+    "priority_catch_rate_at_0.25": 0.3553008595988539,
+    "priority_catch_rate_at_0.5": 0.6045845272206304,
+    "priority_catch_rate_at_1.0": 1.0,
+    "uniform_catch_rate_mean_at_0.05": 0.050988538681948414,
+    "uniform_catch_rate_mean_at_0.1": 0.1011747851002865,
+    "uniform_catch_rate_mean_at_0.25": 0.24978510028653303,
+    "uniform_catch_rate_mean_at_0.5": 0.5003438395415472,
+    "uniform_catch_rate_mean_at_1.0": 1.0,
+    "weak_rung": "dup_key"
+  },
+  "n_tasks": 265,
+  "provenance": {
+    "command": "python3 scripts/fuzz_audit_sweep.py --split test --seed 7 --out results/919-audit-budget-sweep.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T12:45:46Z",
+    "wall_s": 0.256
+  },
+  "simulated": true,
+  "split": "test"
+}

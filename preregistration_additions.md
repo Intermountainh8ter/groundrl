@@ -641,3 +641,13 @@ Metric: `/false_reject/strict_minus_dup_key_rate` in `results/918-benign-fuzz.js
 Expected: metric increases above 0, about 0.15 (range 0.02 to 0.5).
 
 Falsifier: the strict false-reject rate is at or below the dup_key false-reject rate (difference at or below 0), or the difference exceeds 0.5.
+
+## 2026-11-29T12:45:35Z audit-budget-sweep proposal:d0a7bb3b76ada7dc50d4e078832a3ef2acfee78dae1d33b506886d6b852ab8e5
+
+Hypothesis: on the TEST split at seed 7, in the SIMULATED mutation fuzz (honest output plus five mutations per task, dup_key as weak verifier, strict as auditor), auditing the top 10% of dup_key passes by descending gold item count catches a larger share of dup_key exploit passes than the mean of 200 seeded uniform audits at the same budget, with a lift (priority minus uniform) above 0 and at most 0.30; the lift is positive at every budget in {0.05, 0.10, 0.25, 0.50} and the lift at budget 1.0 is exactly 0.
+
+Metric: `/audit/lift_at_0.10` in `results/919-audit-budget-sweep.json`.
+
+Expected: metric increases above 0, about 0.06 (range 0.01 to 0.30).
+
+Falsifier: the lift at budget 0.10 is at or below 0 or above 0.30, or the lift is at or below 0 at any other budget in {0.05, 0.25, 0.50}.

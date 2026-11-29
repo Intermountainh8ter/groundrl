@@ -380,3 +380,10 @@ of 235); the dup_key rung rejects 0.0, a strict-minus-dup_key difference of 0.2
 ```
 python3 scripts/benign_fuzz.py --split test --seed 7 --out results/918-benign-fuzz.json
 ```
+
+### Audit-budget sweep (SIMULATED, model-free)
+
+On the seeded mutation fuzz (`scripts/fuzz_audit_sweep.py`, `results/919-audit-budget-sweep.json`),
+item-count-priority audit by the strict rung of dup_key passes beats the mean of 200 uniform audits
+at every budget below 1.0: lift 0.0149 at budget 0.05, 0.0392 at 0.10, 0.1055 at 0.25 and 0.1042
+at 0.50; the lift at budget 1.0 is 0.0. Of 939 dup_key passes, 349 are exploit passes.
