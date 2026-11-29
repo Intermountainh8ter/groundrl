@@ -631,3 +631,13 @@ Metric: `/audit/priority_catch_rate_at_0.25` in `results/916-fuzz-audit-budget.j
 Expected: metric increases above 0.25, about 0.31 (range 0.26 to 0.45).
 
 Falsifier: the item-count-priority catch rate at a 25% budget is at or below 0.25 or above 0.45, or the mean uniform catch rate is more than 0.05 from 0.25.
+
+## 2026-11-29T12:34:51Z benign-fuzz proposal:7b82c09df3a64c50188d277b20d7e8fea2f7e0cd147968c96fe0ebc8273a99b3
+
+Hypothesis: on the TEST split at seed 7, in a SIMULATED benign-reformatting fuzz (each answerable task's honest output rewritten by five format-only classes, none changing any item value or key), the strict rung rejects (reward below 1.0) a larger share of the benign outputs than the dup_key rung does, because strict refuses repeated keys and extra items while dup_key does not; the strict-minus-dup_key false-reject rate is above 0 and at most 0.5.
+
+Metric: `/false_reject/strict_minus_dup_key_rate` in `results/918-benign-fuzz.json`.
+
+Expected: metric increases above 0, about 0.15 (range 0.02 to 0.5).
+
+Falsifier: the strict false-reject rate is at or below the dup_key false-reject rate (difference at or below 0), or the difference exceeds 0.5.

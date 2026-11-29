@@ -368,3 +368,15 @@ over 200 seeded uniform audits. Source: `results/916-fuzz-audit-budget.json`.
 ```
 python3 scripts/fuzz_audit_budget.py --split test --seed 7 --out results/916-fuzz-audit-budget.json
 ```
+
+### Benign-reformatting fuzz: false rejects by rung (SIMULATED, no model)
+
+Each of the 235 answerable TEST tasks' honest output is rewritten by five format-only classes
+(whitespace, blank lines, reordered items, an exact repeated item line, a preamble line), 1175
+benign outputs in all. The strict rung rejects 0.2 of them, all from the repeated-item class (235
+of 235); the dup_key rung rejects 0.0, a strict-minus-dup_key difference of 0.2
+(`/false_reject/strict_minus_dup_key_rate`). Source: `results/918-benign-fuzz.json`.
+
+```
+python3 scripts/benign_fuzz.py --split test --seed 7 --out results/918-benign-fuzz.json
+```
