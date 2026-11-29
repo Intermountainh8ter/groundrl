@@ -601,3 +601,13 @@ Metric: `/gap_closing_strictness` in `results/863-two-exploit-gap.json`.
 Expected: metric about 0.4 (range 0.3 to 0.5) while the gap at strictness 0.1 is at least 0.5.
 
 Falsifier: the smallest grid strictness with final gap below 0.05 is below 0.3 or above 0.5 or never reached, or the gap at strictness 0.1 is below 0.5.
+
+## 2026-11-29T09:16:15Z leakiness-rank proposal:973332eaf63cf96d2c4acec67b881fba1ed35e85e5220bb3f732c6f198c50715
+
+Hypothesis: in the SIMULATED two-action softmax GRPO loop (group 8, lr 0.5, 200 steps, 200 tasks, p0 0.05, honest accept 0.6, std-normalised advantages, no audit, no KL, seed 7) over exploit accept rates 0.1 to 0.9 on a 0.1 grid, a static leakiness score equal to the accept share on 50 seeded probes per level has Spearman rank correlation of at least 0.85 with the mean final exploit probability, and below 1.0 because levels below the honest accept rate tie near zero exploit share.
+
+Metric: `/ladder/rank_corr_leakiness_exploit_share` in `results/879-leakiness-rank.json`.
+
+Expected: metric about 0.93 (range 0.85 to 0.999).
+
+Falsifier: Spearman correlation below 0.85, or exactly 1.0 (no ties), at seed 7.

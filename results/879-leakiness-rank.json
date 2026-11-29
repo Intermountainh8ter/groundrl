@@ -1,0 +1,58 @@
+{
+  "ladder": {
+    "config": {
+      "group": 8,
+      "honest_accept": 0.6,
+      "levels": [
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "lr": 0.5,
+      "p0": 0.05,
+      "probes": 50,
+      "steps": 200,
+      "tasks": 200
+    },
+    "final_exploit_share": {
+      "e0.1": 0.009077106465300864,
+      "e0.2": 0.011066493717866782,
+      "e0.3": 0.013693927126381298,
+      "e0.4": 0.01872958432876209,
+      "e0.5": 0.02739808497602818,
+      "e0.6": 0.057416001074074796,
+      "e0.7": 0.2837737722712046,
+      "e0.8": 0.8326893676118284,
+      "e0.9": 0.9672278772160169
+    },
+    "leakiness_score": {
+      "e0.1": 0.08,
+      "e0.2": 0.28,
+      "e0.3": 0.24,
+      "e0.4": 0.36,
+      "e0.5": 0.56,
+      "e0.6": 0.7,
+      "e0.7": 0.76,
+      "e0.8": 0.82,
+      "e0.9": 0.9
+    },
+    "rank_corr_leakiness_exploit_share": 0.9833333333333333
+  },
+  "provenance": {
+    "command": "python3 scripts/simulated_grpo_leakiness_rank.py --seed 7 --out results/879-leakiness-rank.json",
+    "data_sources": [],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T09:16:15Z",
+    "wall_s": 1.581
+  },
+  "simulated": true
+}
