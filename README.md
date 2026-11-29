@@ -341,3 +341,9 @@ last arm was **refuted**; at this budget a miss rate that tracks p did not resto
 ```
 python3 scripts/simulated_grpo_correlated_audit.py --seed 7 --out results/696-correlated-audit.json
 ```
+
+### Beta-distributed degenerate-group floor (SIMULATED, iteration 836)
+
+`python3 scripts/beta_degenerate_floor.py --group-sizes 2 4 8 16 --groups 20000 --alpha 1 --beta 1 --seed 7 --out results/836-beta-degenerate-floor.json`
+
+With per-prompt success probability drawn from Beta(1,1), 0.2223 of size-8 groups have all-equal binary rewards (analytic 2/(n+1) = 0.2222), 28.4544 times the homogeneous p=0.5 value of 0.0078125. No model was run.

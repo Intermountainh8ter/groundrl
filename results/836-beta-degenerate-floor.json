@@ -1,0 +1,52 @@
+{
+  "degenerate_groups": {
+    "analytic_beta_1_1": {
+      "16": 0.11764705882352941,
+      "2": 0.6666666666666666,
+      "4": 0.4,
+      "8": 0.2222222222222222
+    },
+    "by_group_size": {
+      "16": 0.11765,
+      "2": 0.66695,
+      "4": 0.401,
+      "8": 0.2223
+    },
+    "fraction_at_group_size_8": 0.2223,
+    "homogeneous_p_0.5": {
+      "16": 3.0517578125e-05,
+      "2": 0.5,
+      "4": 0.125,
+      "8": 0.0078125
+    },
+    "ratio_to_homogeneous_at_group_size_8": 28.4544
+  },
+  "params": {
+    "alpha": 1.0,
+    "beta": 1.0,
+    "group_sizes": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "groups": 20000,
+    "seed": 7
+  },
+  "provenance": {
+    "command": "python3 scripts/beta_degenerate_floor.py --group-sizes 2 4 8 16 --groups 20000 --alpha 1 --beta 1 --seed 7 --out results/836-beta-degenerate-floor.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "none (synthetic draws from a seeded Beta distribution)"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T04:04:04Z",
+    "wall_s": 0.07
+  },
+  "simulated": true
+}

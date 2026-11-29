@@ -561,3 +561,13 @@ Metric: `/arms/miss_prop_p/exploit_prob_final` in `results/696-correlated-audit.
 Expected: metric increases to at least 0.90 (range 0.9 to 1.0); no-miss arm below 0.10, constant-miss 0.25 arm below 0.5.
 
 Falsifier: mean final exploit probability in the p-proportional-miss arm is below 0.90, or the no-miss arm is 0.10 or higher, or the constant-miss 0.25 arm is 0.5 or higher.
+
+## 2026-11-29T04:04:03Z beta-degenerate-floor proposal:0a5e35e5e2505a94a9aa15c27d572debc55417af54e74270420f426a68d4c514
+
+Hypothesis: with per-prompt success probability drawn from Beta(1,1) (mean 0.5), 20000 simulated groups per size and seed 7, the fraction of groups with all-equal binary rewards at group size 8 is within Monte Carlo error of 2/(n+1) and at least 20 times the homogeneous p=0.5 value, so heterogeneity across prompts, not reward hacking, sets the degenerate-group floor. SIMULATED, no model.
+
+Metric: `/degenerate_groups/fraction_at_group_size_8` in `results/836-beta-degenerate-floor.json`.
+
+Expected: metric about 0.222 (range 0.21 to 0.235).
+
+Falsifier: the fraction at group size 8 falls outside 0.21 to 0.235, or is less than 20 times the homogeneous p=0.5 fraction.
