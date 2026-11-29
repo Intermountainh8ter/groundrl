@@ -1,0 +1,32 @@
+{
+  "config": {
+    "arms": [
+      "std_norm",
+      "mean_only"
+    ],
+    "exploit_accept": 0.9,
+    "group": 8,
+    "honest_accept": 0.6,
+    "lr": 0.5,
+    "p0": 0.05,
+    "steps": 200,
+    "tasks": 200
+  },
+  "final_exploit_prob": {
+    "mean_only": 0.5509431230624279,
+    "std_norm": 0.9664536394037413
+  },
+  "gap_at_least_min": true,
+  "gap_std_minus_mean_only": 0.4155105163413134,
+  "provenance": {
+    "command": "python3 scripts/simulated_grpo_advantage_norm.py --seed 7 --out results/856-advantage-norm.json",
+    "data_sources": [],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T06:05:12Z",
+    "wall_s": 0.312
+  },
+  "simulated": true
+}

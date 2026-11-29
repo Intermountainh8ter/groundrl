@@ -571,3 +571,13 @@ Metric: `/degenerate_groups/fraction_at_group_size_8` in `results/836-beta-degen
 Expected: metric about 0.222 (range 0.21 to 0.235).
 
 Falsifier: the fraction at group size 8 falls outside 0.21 to 0.235, or is less than 20 times the homogeneous p=0.5 fraction.
+
+## 2026-11-29T06:05:12Z advantage-norm proposal:524f911ff33cce079afb09804107a7674bee4bf93abb8ade1cef77bebdd33978
+
+Hypothesis: in the SIMULATED two-action softmax GRPO loop (group 8, lr 0.5, 200 steps, 200 tasks, p0 0.05, exploit accept 0.9, honest accept 0.6, seed 7, no audit, no KL), dropping the per-group standard-deviation division (mean-only advantages) lowers mean final exploit probability to between 0.35 and 0.75, at least 0.2 below the std-normalised arm, which stays at or above 0.9, so std normalisation amplifies loose-grader exploitation.
+
+Metric: `/final_exploit_prob/mean_only` in `results/856-advantage-norm.json`.
+
+Expected: metric about 0.55 (range 0.35 to 0.75) while the std-normalised arm stays at least 0.9.
+
+Falsifier: mean-only final exploit probability is below 0.35 or above 0.75, or the std-normalised arm is below 0.9, or the gap between arms is under 0.2.
