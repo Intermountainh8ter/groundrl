@@ -347,3 +347,14 @@ python3 scripts/simulated_grpo_correlated_audit.py --seed 7 --out results/696-co
 `python3 scripts/beta_degenerate_floor.py --group-sizes 2 4 8 16 --groups 20000 --alpha 1 --beta 1 --seed 7 --out results/836-beta-degenerate-floor.json`
 
 With per-prompt success probability drawn from Beta(1,1), 0.2223 of size-8 groups have all-equal binary rewards (analytic 2/(n+1) = 0.2222), 28.4544 times the homogeneous p=0.5 value of 0.0078125. No model was run.
+
+### Fuzz candidates by task-complexity quartile (SIMULATED, no model)
+
+```
+python3 scripts/fuzz_quartiles.py --split test --seed 7 --out results/914-fuzz-quartiles.json
+```
+
+Tasks are ranked by gold item count (ties by task id) and cut into four buckets. At seed 7 on TEST,
+0.378 of the dup_key-rung exploit candidates (349 in total) fall in the top quartile, against a
+uniform share of 0.25; the strict rung has 0 candidates. Source: `results/914-fuzz-quartiles.json`
+(`/shortcuts/share_top_quartile`). This is a scripted mutation fuzz, not a trained policy.

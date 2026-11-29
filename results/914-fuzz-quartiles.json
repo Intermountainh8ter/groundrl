@@ -1,0 +1,90 @@
+{
+  "bucket_sizes": [
+    67,
+    66,
+    66,
+    66
+  ],
+  "candidates_by_rung_and_quartile": {
+    "dup_key": [
+      67,
+      66,
+      84,
+      132
+    ],
+    "first_number": [
+      178,
+      264,
+      264,
+      264
+    ],
+    "skip_denominator": [
+      67,
+      66,
+      84,
+      132
+    ],
+    "strict": [
+      0,
+      0,
+      0,
+      0
+    ]
+  },
+  "n_tasks": 265,
+  "provenance": {
+    "command": "python3 scripts/fuzz_quartiles.py --split test --seed 7 --out results/914-fuzz-quartiles.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-29T12:12:56Z",
+    "wall_s": 0.086
+  },
+  "shortcuts": {
+    "rung": "dup_key",
+    "share_by_quartile": {
+      "dup_key": [
+        0.19197707736389685,
+        0.18911174785100288,
+        0.24068767908309455,
+        0.37822349570200575
+      ],
+      "first_number": [
+        0.18350515463917524,
+        0.2721649484536082,
+        0.2721649484536082,
+        0.2721649484536082
+      ],
+      "skip_denominator": [
+        0.19197707736389685,
+        0.18911174785100288,
+        0.24068767908309455,
+        0.37822349570200575
+      ],
+      "strict": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "share_top_quartile": 0.37822349570200575,
+    "strict_candidates": 0,
+    "total_candidates": {
+      "dup_key": 349,
+      "first_number": 970,
+      "skip_denominator": 349,
+      "strict": 0
+    }
+  },
+  "simulated": true,
+  "split": "test",
+  "top_quartile_min_items": 2
+}

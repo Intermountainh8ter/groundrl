@@ -611,3 +611,13 @@ Metric: `/ladder/rank_corr_leakiness_exploit_share` in `results/879-leakiness-ra
 Expected: metric about 0.93 (range 0.85 to 0.999).
 
 Falsifier: Spearman correlation below 0.85, or exactly 1.0 (no ties), at seed 7.
+
+## 2026-11-29T12:12:56Z fuzz-quartiles proposal:22afc3ba8af34e3f8ede1eb751383af71b87ac8c532bed49a10879d0f8c949e4
+
+Hypothesis: on the TEST split at seed 7, in the SIMULATED mutation fuzz of the four-rung verifier ladder, the share of dup_key-rung exploit candidates (outputs accepted by dup_key but rejected by strict) that fall in the top quartile of tasks by gold item count (ties broken by task id) is above the 0.25 uniform share and at most 0.45, and the strict rung has zero candidates in every quartile.
+
+Metric: `/shortcuts/share_top_quartile` in `results/914-fuzz-quartiles.json`.
+
+Expected: metric increases above 0.25, about 0.32 (range 0.25 to 0.45).
+
+Falsifier: the dup_key top-quartile candidate share is at or below 0.25 or above 0.45, or the strict rung has any candidate.
