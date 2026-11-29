@@ -358,3 +358,13 @@ Tasks are ranked by gold item count (ties by task id) and cut into four buckets.
 0.378 of the dup_key-rung exploit candidates (349 in total) fall in the top quartile, against a
 uniform share of 0.25; the strict rung has 0 candidates. Source: `results/914-fuzz-quartiles.json`
 (`/shortcuts/share_top_quartile`). This is a scripted mutation fuzz, not a trained policy.
+
+### Fixed-budget audit of dup_key passes (SIMULATED, no model)
+
+In the seeded mutation fuzz, auditing the top 25% of dup_key-accepted passes by descending gold item
+count catches 0.3553 of the dup_key exploit passes (349 of 939 passes), against a mean of 0.2498
+over 200 seeded uniform audits. Source: `results/916-fuzz-audit-budget.json`.
+
+```
+python3 scripts/fuzz_audit_budget.py --split test --seed 7 --out results/916-fuzz-audit-budget.json
+```

@@ -621,3 +621,13 @@ Metric: `/shortcuts/share_top_quartile` in `results/914-fuzz-quartiles.json`.
 Expected: metric increases above 0.25, about 0.32 (range 0.25 to 0.45).
 
 Falsifier: the dup_key top-quartile candidate share is at or below 0.25 or above 0.45, or the strict rung has any candidate.
+
+## 2026-11-29T12:24:16Z fuzz-audit-budget proposal:7b9c1cd904b379623103a6fe9f6b85a4562030446f1e8adfb09110c9150358e1
+
+Hypothesis: on the TEST split at seed 7, in the SIMULATED mutation fuzz (honest output plus five mutations per task, dup_key rung as weak verifier, strict rung as auditor), auditing the top 25% of dup_key-accepted passes ranked by descending gold item count (ties broken by seeded shuffle) catches a share of the dup_key exploit passes (accepted by dup_key, rejected by strict) above the 0.25 expected under uniform random audit, and at most 0.45; the mean over 200 seeded uniform audits stays within 0.05 of 0.25.
+
+Metric: `/audit/priority_catch_rate_at_0.25` in `results/916-fuzz-audit-budget.json`.
+
+Expected: metric increases above 0.25, about 0.31 (range 0.26 to 0.45).
+
+Falsifier: the item-count-priority catch rate at a 25% budget is at or below 0.25 or above 0.45, or the mean uniform catch rate is more than 0.05 from 0.25.
