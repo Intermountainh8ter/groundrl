@@ -651,3 +651,13 @@ Metric: `/audit/lift_at_0.10` in `results/919-audit-budget-sweep.json`.
 Expected: metric increases above 0, about 0.06 (range 0.01 to 0.30).
 
 Falsifier: the lift at budget 0.10 is at or below 0 or above 0.30, or the lift is at or below 0 at any other budget in {0.05, 0.25, 0.50}.
+
+## 2026-11-29T12:59:00Z fuzz-quartiles-val proposal:cf4e2e669423fe0ed7b01d533961c4060df29b766308ae5ea5cdefcf42e45a5b
+
+Hypothesis: on the VAL split at seed 7, in the SIMULATED mutation fuzz of the four-rung verifier ladder, the share of dup_key-rung exploit candidates (accepted by dup_key, rejected by strict) falling in the top quartile of VAL tasks by gold item count is above the 0.25 uniform share and at most 0.45, and the strict rung has zero candidates, so the TEST-split concentration is not specific to TEST.
+
+Metric: `/shortcuts/share_top_quartile` in `results/922-fuzz-quartiles-val.json`.
+
+Expected: metric increases above 0.25, about 0.37 (range 0.25 to 0.45).
+
+Falsifier: the VAL top-quartile dup_key candidate share is at or below 0.25 or above 0.45, or the strict rung has any candidate.

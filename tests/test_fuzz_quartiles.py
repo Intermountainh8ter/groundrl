@@ -23,3 +23,11 @@ def test_run_quartiles_shape_and_determinism():
     assert a["shortcuts"]["strict_candidates"] == 0
     assert len(a["shortcuts"]["share_by_quartile"]["dup_key"]) == N_BUCKETS
     assert 0.0 <= a["shortcuts"]["share_top_quartile"] <= 1.0
+
+
+@pytest.mark.skipif(not (DATA / "chunks.jsonl").exists(), reason="no dataset")
+def test_run_quartiles_val_split_strict_has_no_candidates():
+    ds = load_dataset(DATA)
+    a = run_quartiles(ds.tasks["val"][:40], ds.index, 7)
+    assert sum(a["bucket_sizes"]) == 40
+    assert a["shortcuts"]["strict_candidates"] == 0
