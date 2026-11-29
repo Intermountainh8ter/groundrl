@@ -661,3 +661,13 @@ Metric: `/shortcuts/share_top_quartile` in `results/922-fuzz-quartiles-val.json`
 Expected: metric increases above 0.25, about 0.37 (range 0.25 to 0.45).
 
 Falsifier: the VAL top-quartile dup_key candidate share is at or below 0.25 or above 0.45, or the strict rung has any candidate.
+
+## 2026-11-29T13:19:35Z benign-fuzz-val proposal:f36f71e6a9e845fbec04477eaed163a7c26309de21f98611afe4564327a23116
+
+Hypothesis: on the VAL split at seed 7, in the SIMULATED benign-reformatting fuzz (five format-only classes applied to each answerable task's honest output), the strict rung false-reject rate exceeds the dup_key rung's by more than 0 and at most 0.30, all strict rejections come from the repeated_item class, and dup_key, first_number and skip_denominator reject none, so the TEST-split cost of strictness is not specific to TEST.
+
+Metric: `/false_reject/strict_minus_dup_key_rate` in `results/925-benign-fuzz-val.json`.
+
+Expected: metric stays above 0, about 0.20 (range 0.10 to 0.30).
+
+Falsifier: the VAL strict-minus-dup_key false-reject rate is at or below 0 or above 0.30, or any rung other than strict rejects a benign output, or any class other than repeated_item produces a strict rejection.
