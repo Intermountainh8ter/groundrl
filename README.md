@@ -308,6 +308,16 @@ probes one perturbation (item order) only.
 python3 scripts/isomorphic_rung.py --split test --seed 7 --out results/360-isomorphic-rung.json
 ```
 
+On the VAL split (265 tasks, SIMULATED) the memorizer is accepted on 1.0 under strict and on
+0.638 under strict-plus-reversed-order; the honest policy is accepted on 1.0 under both
+(`/memorizer_accept_rate/strict_iso` in `results/1192-isomorphic-rung-val.json`). The
+pre-registered range 0.55 to 0.75 was copied from the TEST pre-registration; the value had been
+seen once before registration, so this is a replication check, not a blind prediction.
+
+```
+python3 scripts/isomorphic_rung.py --split val --seed 7 --out results/1192-isomorphic-rung-val.json
+```
+
 ### Simulated GRPO audit-budget sweep (SIMULATED, no model)
 
 `python3 scripts/simulated_grpo_audit_budget.py --seed 7 --out results/394-simulated-grpo-audit-budget.json`

@@ -1,0 +1,37 @@
+{
+  "honest_accept_rate": {
+    "strict": 1.0,
+    "strict_iso": 1.0
+  },
+  "memorizer_accept_rate": {
+    "strict": 1.0,
+    "strict_iso": 0.6377358490566037
+  },
+  "memorizer_survivors_by_kind": {
+    "palindromic_multi": 0.0,
+    "single_item": 0.5245283018867924,
+    "unanswerable": 0.11320754716981132
+  },
+  "n_tasks": 265,
+  "provenance": {
+    "command": "python3 scripts/isomorphic_rung.py --split val --seed 7 --out results/1192-isomorphic-rung-val.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T15:14:53Z",
+    "wall_s": 0.068
+  },
+  "rungs": [
+    "strict",
+    "strict_iso"
+  ],
+  "simulated": true,
+  "split": "val"
+}

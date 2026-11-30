@@ -711,3 +711,13 @@ Metric: `/audit/lift_at_0.10` in `results/1188-audit-budget-sweep-train.json`.
 Expected: metric rises above 0, about 0.04 (range 0.005 to 0.30).
 
 Falsifier: the TRAIN lift at budget 0.10 is at or below 0 or above 0.30, or the lift at budget 1.0 is not exactly 0.
+
+## 2026-11-30T15:14:50Z isomorphic-rung-val proposal:f2373056bb7ccdd0e3ee966f6db51fa5f10f9bd083d1819e13edcc74afb6826d
+
+Hypothesis: on the VAL split (265 tasks) at seed 7, in the SIMULATED isomorphic rung, a scripted memorizer replaying original-order gold items is accepted by the strict rung on 100% of tasks but by the strict plus reversed-order isomorphic rung on between 55% and 75% of tasks, while the honest policy is accepted on 100% under both rungs, so the TEST result is not specific to TEST.
+
+Metric: `/memorizer_accept_rate/strict_iso` in `results/1192-isomorphic-rung-val.json`.
+
+Expected: metric falls from 1.0 under strict to about 0.65 under strict_iso (range 0.55 to 0.75). The range is copied from the TEST pre-registration, not tuned. Note: PROPOSE ran the script once to /tmp and saw the VAL value before pre-registering.
+
+Falsifier: VAL memorizer acceptance under strict_iso is below 0.55 or above 0.75, or honest acceptance under strict_iso is below 1.0, or memorizer acceptance under strict is not 1.0.
