@@ -681,3 +681,13 @@ Metric: `/shortcuts/share_top_quartile` in `results/1176-fuzz-quartiles-train.js
 Expected: metric rises above 0.25, about 0.37 (range 0.26 to 0.50).
 
 Falsifier: the TRAIN dup_key top-quartile share is at or below 0.25 or above 0.50, or the strict rung has any candidate in any quartile.
+
+## 2026-11-30T14:12:13Z benign-fuzz-train proposal:16c5042d0fffc8c45dd48bb5f3aec3874ece72ab3c144440f7ab2934a1edaea1
+
+Hypothesis: on the TRAIN split at seed 7, in the SIMULATED benign-reformatting fuzz (five format-only classes applied to each answerable task's honest output), the strict rung false-reject rate exceeds the dup_key rung's by more than 0 and at most 0.30, all strict rejections come from the repeated_item class, and dup_key, first_number and skip_denominator reject none, so the TEST and VAL cost of strictness is not specific to those splits.
+
+Metric: `/false_reject/strict_minus_dup_key_rate` in `results/1178-benign-fuzz-train.json`.
+
+Expected: metric stays above 0, about 0.20 (range 0.10 to 0.30).
+
+Falsifier: the TRAIN strict-minus-dup_key false-reject rate is at or below 0 or above 0.30, or any rung other than strict rejects a benign output, or any class other than repeated_item produces a strict rejection.

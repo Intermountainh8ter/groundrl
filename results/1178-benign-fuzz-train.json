@@ -1,0 +1,69 @@
+{
+  "false_reject": {
+    "classes": [
+      "whitespace",
+      "blank_lines",
+      "reordered_items",
+      "repeated_item",
+      "preamble"
+    ],
+    "count_by_class": {
+      "blank_lines": {
+        "dup_key": 0,
+        "first_number": 0,
+        "skip_denominator": 0,
+        "strict": 0
+      },
+      "preamble": {
+        "dup_key": 0,
+        "first_number": 0,
+        "skip_denominator": 0,
+        "strict": 0
+      },
+      "reordered_items": {
+        "dup_key": 0,
+        "first_number": 0,
+        "skip_denominator": 0,
+        "strict": 0
+      },
+      "repeated_item": {
+        "dup_key": 0,
+        "first_number": 0,
+        "skip_denominator": 0,
+        "strict": 1118
+      },
+      "whitespace": {
+        "dup_key": 0,
+        "first_number": 0,
+        "skip_denominator": 0,
+        "strict": 0
+      }
+    },
+    "n_benign_outputs": 5590,
+    "rate_by_version": {
+      "dup_key": 0.0,
+      "first_number": 0.0,
+      "skip_denominator": 0.0,
+      "strict": 0.2
+    },
+    "strict_minus_dup_key_rate": 0.2
+  },
+  "n_answerable_tasks": 1118,
+  "provenance": {
+    "command": "python3 scripts/benign_fuzz.py --split train --seed 7 --out results/1178-benign-fuzz-train.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T14:12:13Z",
+    "wall_s": 0.282
+  },
+  "simulated": true,
+  "split": "train"
+}
