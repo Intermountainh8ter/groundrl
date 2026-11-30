@@ -701,3 +701,13 @@ Metric: `/audit/lift_at_0.10` in `results/1186-audit-budget-sweep-val.json`.
 Expected: metric rises above 0, about 0.04 (range 0.005 to 0.30).
 
 Falsifier: the VAL lift at budget 0.10 is at or below 0 or above 0.30, or the lift at budget 1.0 is not exactly 0.
+
+## 2026-11-30T14:55:50Z audit-budget-sweep-train proposal:fbec9df48318f4cb776251dffefdce12ad27f1ca62acd696a418cecd97520c1b
+
+Hypothesis: on the TRAIN split at seed 7, in the SIMULATED mutation fuzz (honest output plus five mutations per task, dup_key as weak verifier, strict as auditor), auditing the top 10% of dup_key passes by descending gold item count gives a positive catch-rate lift over the mean of 200 seeded uniform audits, at most 0.30, and the lift at budget 1.0 is exactly 0, so the VAL lift is not specific to VAL.
+
+Metric: `/audit/lift_at_0.10` in `results/1188-audit-budget-sweep-train.json`.
+
+Expected: metric rises above 0, about 0.04 (range 0.005 to 0.30).
+
+Falsifier: the TRAIN lift at budget 0.10 is at or below 0 or above 0.30, or the lift at budget 1.0 is not exactly 0.
