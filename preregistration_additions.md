@@ -721,3 +721,13 @@ Metric: `/memorizer_accept_rate/strict_iso` in `results/1192-isomorphic-rung-val
 Expected: metric falls from 1.0 under strict to about 0.65 under strict_iso (range 0.55 to 0.75). The range is copied from the TEST pre-registration, not tuned. Note: PROPOSE ran the script once to /tmp and saw the VAL value before pre-registering.
 
 Falsifier: VAL memorizer acceptance under strict_iso is below 0.55 or above 0.75, or honest acceptance under strict_iso is below 1.0, or memorizer acceptance under strict is not 1.0.
+
+## 2026-11-30T15:25:06Z fuzz-candidates-val proposal:545e294bd29e1edd7a8d62e127c234399e1a8f177714e84e403b46b3d39d57b3
+
+Hypothesis: on the VAL split (265 tasks) at seed 7 with 5 mutation classes per task, in the SIMULATED mutation fuzz, the exploit-candidate rate of the first_number rung is at least 0.50, the dup_key rate is strictly lower than the first_number rate, and the strict rung rate is exactly 0.0, so the TEST ordering is not specific to TEST.
+
+Metric: `/exploit_candidate_rate/by_rung/first_number` in `results/1194-fuzz-candidates-val.json`.
+
+Expected: metric at least 0.50 (about 0.73 on TEST; copied from the TEST pre-registration, not tuned).
+
+Falsifier: VAL first_number rate below 0.50, or dup_key rate not below first_number rate, or strict rate not exactly 0.0.
