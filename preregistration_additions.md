@@ -751,3 +751,13 @@ Metric: `/rungs/rank_correlation_accuracy_vs_exploit` in `results/1204-rung-accu
 Expected: about 0.82 (VAL value 0.8165), range 0.70 to 0.90.
 
 Falsifier: TEST correlation outside 0.70 to 0.90, or strict honest acceptance not strictly below every other rung, or strict exploit acceptance not exactly 0.
+
+## 2026-11-30T17:59:36Z permissive-rung proposal:c695614afc44122aeeb8a4b2817a028f7eb74f4b223009e63c92a3d6b816f76f
+
+Hypothesis: on the VAL split (265 tasks) at seed 7 in the SIMULATED mutation fuzz, a new permissive rung that accepts any output containing at least one gold token has exploit acceptance at least equal to the first_number rung, honest acceptance of 1.0, and the Spearman correlation (ties averaged) between strictness rank (permissive=1, first_number=2, dup_key=3, skip_denominator=4, strict=5) and exploit acceptance across the five rungs is at most -0.90.
+
+Metric: `/permissive_vs_committed/spearman` in `results/1217-permissive-rung.json`.
+
+Expected: metric decreases to at most -0.90 (range -1.0 to -0.9), strict exploit acceptance exactly 0.0.
+
+Falsifier: Spearman above -0.90, or permissive exploit acceptance below first_number, or strict exploit acceptance not exactly 0.0.

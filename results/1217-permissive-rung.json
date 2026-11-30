@@ -1,0 +1,62 @@
+{
+  "exploit_acceptance": {
+    "dup_key": 0.2724528301886792,
+    "first_number": 0.7320754716981132,
+    "permissive": 0.3713207547169811,
+    "skip_denominator": 0.2724528301886792,
+    "strict": 0.0
+  },
+  "honest_acceptance": {
+    "dup_key": 1.0,
+    "first_number": 1.0,
+    "permissive": 1.0,
+    "skip_denominator": 1.0,
+    "strict": 0.8
+  },
+  "n_benign_outputs": 1175,
+  "n_mutated_outputs": 1325,
+  "n_tasks": 265,
+  "permissive_vs_committed": {
+    "committed_rungs": [
+      "first_number",
+      "dup_key",
+      "skip_denominator",
+      "strict"
+    ],
+    "permissive_exploit_at_least_first_number": false,
+    "permissive_honest_acceptance_is_one": true,
+    "spearman": -0.872081599272381,
+    "strict_exploit_is_zero": true
+  },
+  "provenance": {
+    "command": "python3 scripts/permissive_rung.py --split val --seed 7 --out results/1217-permissive-rung.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T17:59:55Z",
+    "wall_s": 0.181
+  },
+  "rungs": [
+    "permissive",
+    "first_number",
+    "dup_key",
+    "skip_denominator",
+    "strict"
+  ],
+  "simulated": true,
+  "split": "val",
+  "strictness_rank": {
+    "dup_key": 3,
+    "first_number": 2,
+    "permissive": 1,
+    "skip_denominator": 4,
+    "strict": 5
+  }
+}

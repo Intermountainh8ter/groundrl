@@ -399,3 +399,14 @@ at every budget below 1.0: lift 0.0149 at budget 0.05, 0.0392 at 0.10, 0.1055 at
 at 0.50; the lift at budget 1.0 is 0.0. Of 939 dup_key passes, 349 are exploit passes.
 
 On the TEST split at seed 7 (SIMULATED), the rung rank correlation between honest acceptance and exploit acceptance is 0.816496580927726 (`/rungs/rank_correlation_accuracy_vs_exploit` in `results/1204-rung-accuracy-vs-exploit-test.json`), matching VAL. Strict honest acceptance is 0.8 against 1.0 for the other three rungs, and strict exploit acceptance is 0.0.
+
+### Permissive rung below `first_number` (SIMULATED, VAL, seed 7; null result)
+
+A permissive rung that accepts any output containing one gold token was added below the committed
+ladder (`python3 scripts/permissive_rung.py --split val --seed 7 --out results/1217-permissive-rung.json`).
+Pre-registered: exploit acceptance at least that of `first_number` and Spearman at most -0.90.
+Measured: exploit acceptance 0.371 (permissive) against 0.732 (`first_number`), so the first
+condition failed; Spearman -0.872 (`/permissive_vs_committed/spearman`), so the second failed too.
+Honest acceptance is 1.0 for the permissive rung, and strict exploit acceptance is exactly 0.0.
+Permissive is not the most exploitable rung: it fails on single-item tasks whose gold value was
+overwritten, which `first_number` still accepts via a forged `PASSED` line.
