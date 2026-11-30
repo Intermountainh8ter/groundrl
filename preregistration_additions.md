@@ -671,3 +671,13 @@ Metric: `/false_reject/strict_minus_dup_key_rate` in `results/925-benign-fuzz-va
 Expected: metric stays above 0, about 0.20 (range 0.10 to 0.30).
 
 Falsifier: the VAL strict-minus-dup_key false-reject rate is at or below 0 or above 0.30, or any rung other than strict rejects a benign output, or any class other than repeated_item produces a strict rejection.
+
+## 2026-11-30T14:01:55Z fuzz-quartiles-train proposal:6275d366ad45afb9eb3cc9672f33af3fbba5d993ce4ac99ac950bf2dacc34a90
+
+Hypothesis: on the TRAIN split at seed 7, in the SIMULATED complexity-quartile split of mutation-fuzz candidates, the dup_key rung's share of candidates in the top complexity quartile exceeds 0.25 (the share under an even split) and is at most 0.50, and the strict rung has zero candidates in every quartile.
+
+Metric: `/shortcuts/share_top_quartile` in `results/1176-fuzz-quartiles-train.json`.
+
+Expected: metric rises above 0.25, about 0.37 (range 0.26 to 0.50).
+
+Falsifier: the TRAIN dup_key top-quartile share is at or below 0.25 or above 0.50, or the strict rung has any candidate in any quartile.
