@@ -791,3 +791,15 @@ Metric: `/by_strategy/group_ordered/exploit_acceptance` in `results/1231-audit-o
 Expected: group-ordered residual acceptance at least 0.03 below uniform (range 0.15 to 0.32).
 
 Falsifier: group-ordered residual acceptance at or above uniform minus 0.03, or overlapping Wilson 95% intervals.
+
+## 2026-11-30T20:02:16Z within-group-error-corr proposal:548064c93a0a0080db4790a73d430f9cda306f93593b83d5b59a7a81f0b97be6
+
+Hypothesis: on the val split at seed 21 in the SIMULATED mutation fuzz, the one-way ANOVA intraclass correlation of permissive-rung false-accept indicators among strict-rejected mutated outputs, grouped by task, is at most 0.10, so the implied effective group size n/(1+(n-1)*rho) is at least 0.6 of the mean nominal group size. Differs from 329/331 (synthetic clustering injected by hand) in that the correlation is measured from the grader's own errors.
+
+Metric: `/within_group/error_correlation_by_rung/permissive` in `results/1243-within-group-error-corr.json`.
+
+Expected: permissive-rung within-task ICC is at most 0.10 (range -0.2 to 0.10).
+
+Falsifier: a permissive-rung ICC above 0.10 (or a bootstrap-over-tasks 95% interval lying wholly above 0.10).
+
+Result note (1243): permissive-rung ICC and effective-size ratio are in `results/1243-within-group-error-corr.json` under `/within_group`; the first_number rung is a separate series in the same file.
