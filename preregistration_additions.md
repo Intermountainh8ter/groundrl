@@ -781,3 +781,13 @@ Metric: `/by_audit_probability/0.25/exploit_acceptance` in `results/1227-audit-p
 Expected: above 0.25 (range 0.25 to 0.9).
 
 Falsifier: pooled residual acceptance at p=0.25 at or below 0.25, or residual acceptance already below 0.10 at p=0.5.
+
+## 2026-11-30T19:09:10Z audit-order-val proposal:0e5753798f01553db70de2f5ae62c2f916b83edcb947e4950d12abdb111f00fa
+
+Hypothesis: on the val split at seed 21 in the SIMULATED mutation fuzz, with the permissive rung as weak grader, the strict rung as auditor and a label budget of 25% of all weak passes among strict-rejected mutated outputs, group-ordered audit (groups = the mutated outputs of one task, audited in increasing order of weak-pass count, ties broken by seeded shuffle) leaves lower residual exploit acceptance than uniform random audit of weak passes at the same label count, by at least 0.03 absolute, and the Wilson 95% intervals do not overlap. Differs from 1227 (uniform only, train, seed 13) and from the 242 and 298 allocation results (label-free eligibility rule). Note: every audited weak exploit is rejected by the strict rung, so both strategies spend the same number of labels on exploits; the pre-registered expectation is stated as proposed, and equal residuals would refute it.
+
+Metric: `/by_strategy/group_ordered/exploit_acceptance` in `results/1231-audit-order-val.json`.
+
+Expected: group-ordered residual acceptance at least 0.03 below uniform (range 0.15 to 0.32).
+
+Falsifier: group-ordered residual acceptance at or above uniform minus 0.03, or overlapping Wilson 95% intervals.

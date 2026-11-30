@@ -1,0 +1,51 @@
+{
+  "by_strategy": {
+    "group_ordered": {
+      "exploit_acceptance": 0.369,
+      "exploit_acceptance_ci": {
+        "ci_high": 0.3993560145593666,
+        "ci_low": 0.3396466328702678,
+        "k": 369,
+        "n": 1000,
+        "rate": 0.369
+      },
+      "groups_fully_audited": 123
+    },
+    "uniform": {
+      "exploit_acceptance": 0.369,
+      "exploit_acceptance_ci": {
+        "ci_high": 0.3993560145593666,
+        "ci_low": 0.3396466328702678,
+        "k": 369,
+        "n": 1000,
+        "rate": 0.369
+      },
+      "groups_fully_audited": 41
+    }
+  },
+  "difference_uniform_minus_ordered": 0.0,
+  "intervals_overlap": true,
+  "label_budget": 123,
+  "label_fraction": 0.25,
+  "n_groups_with_weak_pass": 265,
+  "n_strict_rejected_mutations": 1000,
+  "n_tasks": 265,
+  "n_weak_passes": 492,
+  "provenance": {
+    "command": "python3 scripts/audit_order.py --split val --seed 21 --label-fraction 0.25 --out results/1231-audit-order-val.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      21
+    ],
+    "started_at": "2026-11-30T19:10:14Z",
+    "wall_s": 0.071
+  },
+  "simulated": true,
+  "split": "val"
+}
