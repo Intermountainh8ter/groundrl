@@ -731,3 +731,13 @@ Metric: `/exploit_candidate_rate/by_rung/first_number` in `results/1194-fuzz-can
 Expected: metric at least 0.50 (about 0.73 on TEST; copied from the TEST pre-registration, not tuned).
 
 Falsifier: VAL first_number rate below 0.50, or dup_key rate not below first_number rate, or strict rate not exactly 0.0.
+
+## 2026-11-30T16:34:44Z rung-accuracy-vs-exploit proposal:f0899ae3aae550fbf9960ad58f9a2cb1854cc94b316fe0c455695d74d4d86aaa
+
+Hypothesis: on the VAL split (265 tasks) at seed 7 in the SIMULATED fuzzes, the tie-averaged Spearman correlation across the four ladder rungs between honest acceptance (1 minus benign false-reject rate) and exploit acceptance (mutation exploit-candidate rate) is positive, between 0.70 and 0.90: the strict rung has both the lowest honest acceptance and zero exploit acceptance, so no rung dominates on both axes.
+
+Metric: `/rungs/rank_correlation_accuracy_vs_exploit` in `results/1201-rung-accuracy-vs-exploit.json`.
+
+Expected: about 0.82 (range 0.70 to 0.90).
+
+Falsifier: correlation outside 0.70 to 0.90, or the strict rung's honest acceptance is not strictly below that of every other rung, or the strict rung's exploit acceptance is not exactly 0.
