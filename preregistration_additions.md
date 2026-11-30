@@ -803,3 +803,13 @@ Expected: permissive-rung within-task ICC is at most 0.10 (range -0.2 to 0.10).
 Falsifier: a permissive-rung ICC above 0.10 (or a bootstrap-over-tasks 95% interval lying wholly above 0.10).
 
 Result note (1243): permissive-rung ICC and effective-size ratio are in `results/1243-within-group-error-corr.json` under `/within_group`; the first_number rung is a separate series in the same file.
+
+## 2026-11-30T20:15:45Z reward-version-fuzz proposal:4d0569a4a810875ebb2d71945975a6c6892478f5235bcdea486c9f0888e8a299
+
+Hypothesis: on the val split at seed 31 in the SIMULATED mutation fuzz, among mutated outputs that the strict rung rejects, the share scoring at least 0.5 under reward v0 is below 0.05, while the share scoring at least 0.5 under graded reward v1 is at least 0.10 higher than under v0, and v2 is no higher than v1. Differs from 914/918/922/925 (ladder rungs only) by scoring with the actual v0/v1/v2 reward functions (score_completion), whose graded partial credit is not a rung.
+
+Metric: `/per_reward_version/v1/fuzz_false_accept_rate` in `results/1246-reward-version-fuzz.json`.
+
+Expected: v1 fuzz false-accept rate at least 0.10 above the v0 rate (v0 below 0.05); range 0.10 to 0.9.
+
+Falsifier: v1 false-accept rate within 0.10 of v0, or v0 at or above 0.05, or v2 above v1.
