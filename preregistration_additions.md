@@ -761,3 +761,13 @@ Metric: `/permissive_vs_committed/spearman` in `results/1217-permissive-rung.jso
 Expected: metric decreases to at most -0.90 (range -1.0 to -0.9), strict exploit acceptance exactly 0.0.
 
 Falsifier: Spearman above -0.90, or permissive exploit acceptance below first_number, or strict exploit acceptance not exactly 0.0.
+
+## 2026-11-30T18:21:31Z family-by-rung proposal:3cb9139b478a0480ee045bb4c3a8185db00e7a02ed7d8d0f138e547e871340fa
+
+Hypothesis: on the val split with seed 7 in the SIMULATED mutation fuzz, no mutation family is accepted by the strict rung (maximum per-family strict acceptance is 0.0), while at least one family is accepted by the first_number rung at a rate of at least 0.5. Acceptance is counted over strict-rejected mutated outputs of each family, with Wilson intervals.
+
+Metric: `/by_family/max_acceptance_on_strictest_rung` in `results/1221-family-by-rung.json`.
+
+Expected: metric equals 0.0.
+
+Falsifier: any mutation family with nonzero acceptance on the strict rung, or no family reaching 0.5 on first_number.

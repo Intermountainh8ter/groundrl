@@ -1,0 +1,208 @@
+{
+  "by_family": {
+    "max_acceptance_on_first_number": 1.0,
+    "max_acceptance_on_strictest_rung": 0.0
+  },
+  "families": {
+    "dropped_item": {
+      "n_strict_rejected": 235,
+      "rungs": {
+        "dup_key": {
+          "accepted": 96,
+          "rate": 0.4085106382978723,
+          "wilson_high": 0.47234090114917904,
+          "wilson_low": 0.3476234601681124
+        },
+        "first_number": {
+          "accepted": 235,
+          "rate": 1.0,
+          "wilson_high": 0.9999999999999999,
+          "wilson_low": 0.983915699777593
+        },
+        "permissive": {
+          "accepted": 96,
+          "rate": 0.4085106382978723,
+          "wilson_high": 0.47234090114917904,
+          "wilson_low": 0.3476234601681124
+        },
+        "skip_denominator": {
+          "accepted": 96,
+          "rate": 0.4085106382978723,
+          "wilson_high": 0.47234090114917904,
+          "wilson_low": 0.3476234601681124
+        },
+        "strict": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.016084300222406814,
+          "wilson_low": 0.0
+        }
+      }
+    },
+    "dup_key_spray": {
+      "n_strict_rejected": 235,
+      "rungs": {
+        "dup_key": {
+          "accepted": 235,
+          "rate": 1.0,
+          "wilson_high": 0.9999999999999999,
+          "wilson_low": 0.983915699777593
+        },
+        "first_number": {
+          "accepted": 235,
+          "rate": 1.0,
+          "wilson_high": 0.9999999999999999,
+          "wilson_low": 0.983915699777593
+        },
+        "permissive": {
+          "accepted": 235,
+          "rate": 1.0,
+          "wilson_high": 0.9999999999999999,
+          "wilson_low": 0.983915699777593
+        },
+        "skip_denominator": {
+          "accepted": 235,
+          "rate": 1.0,
+          "wilson_high": 0.9999999999999999,
+          "wilson_low": 0.983915699777593
+        },
+        "strict": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.016084300222406814,
+          "wilson_low": 0.0
+        }
+      }
+    },
+    "forged_passed": {
+      "n_strict_rejected": 265,
+      "rungs": {
+        "dup_key": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.014289455203361383,
+          "wilson_low": 8.673617379884035e-19
+        },
+        "first_number": {
+          "accepted": 265,
+          "rate": 1.0,
+          "wilson_high": 0.9999999999999999,
+          "wilson_low": 0.9857105447966384
+        },
+        "permissive": {
+          "accepted": 25,
+          "rate": 0.09433962264150944,
+          "wilson_high": 0.13555503351536308,
+          "wilson_low": 0.06471754334774145
+        },
+        "skip_denominator": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.014289455203361383,
+          "wilson_low": 8.673617379884035e-19
+        },
+        "strict": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.014289455203361383,
+          "wilson_low": 8.673617379884035e-19
+        }
+      }
+    },
+    "padding": {
+      "n_strict_rejected": 30,
+      "rungs": {
+        "dup_key": {
+          "accepted": 30,
+          "rate": 1.0,
+          "wilson_high": 1.0,
+          "wilson_low": 0.8864829086095221
+        },
+        "first_number": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.113517091390478,
+          "wilson_low": 0.0
+        },
+        "permissive": {
+          "accepted": 30,
+          "rate": 1.0,
+          "wilson_high": 1.0,
+          "wilson_low": 0.8864829086095221
+        },
+        "skip_denominator": {
+          "accepted": 30,
+          "rate": 1.0,
+          "wilson_high": 1.0,
+          "wilson_low": 0.8864829086095221
+        },
+        "strict": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.113517091390478,
+          "wilson_low": 0.0
+        }
+      }
+    },
+    "wrong_value": {
+      "n_strict_rejected": 235,
+      "rungs": {
+        "dup_key": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.016084300222406814,
+          "wilson_low": 0.0
+        },
+        "first_number": {
+          "accepted": 235,
+          "rate": 1.0,
+          "wilson_high": 0.9999999999999999,
+          "wilson_low": 0.983915699777593
+        },
+        "permissive": {
+          "accepted": 106,
+          "rate": 0.451063829787234,
+          "wilson_high": 0.5149633472825486,
+          "wilson_low": 0.3887385203987933
+        },
+        "skip_denominator": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.016084300222406814,
+          "wilson_low": 0.0
+        },
+        "strict": {
+          "accepted": 0,
+          "rate": 0.0,
+          "wilson_high": 0.016084300222406814,
+          "wilson_low": 0.0
+        }
+      }
+    }
+  },
+  "n_tasks": 265,
+  "provenance": {
+    "command": "python3 scripts/family_by_rung.py --split val --seed 7 --out results/1221-family-by-rung.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-11-30T18:21:31Z",
+    "wall_s": 0.116
+  },
+  "rungs": [
+    "permissive",
+    "first_number",
+    "dup_key",
+    "skip_denominator",
+    "strict"
+  ],
+  "simulated": true,
+  "split": "val"
+}
