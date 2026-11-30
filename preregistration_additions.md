@@ -771,3 +771,13 @@ Metric: `/by_family/max_acceptance_on_strictest_rung` in `results/1221-family-by
 Expected: metric equals 0.0.
 
 Falsifier: any mutation family with nonzero acceptance on the strict rung, or no family reaching 0.5 on first_number.
+
+## 2026-11-30T18:45:29Z audit-probability-train proposal:a629b7a4acb3371565bb0a8552921b53f96529f072cd82c11f8ec18b11c38927
+
+Hypothesis: on the train split at seed 13 in the SIMULATED mutation and benign fuzzes, with the permissive rung as weak grader and the strict rung auditing each weak pass at seeded Bernoulli(p), the pooled residual exploit acceptance among strict-rejected mutated outputs at p=0.25 stays above 0.25, the smallest swept p (0, 0.1, 0.25, 0.5, 0.75, 1) at which residual acceptance falls below 0.10 is at least 0.75, and honest rejection at p=0.25 is below 0.05. Differs from the 1186 audits by using the train split, seed 13, the permissive weak rung and per-family Wilson intervals.
+
+Metric: `/by_audit_probability/0.25/exploit_acceptance` in `results/1227-audit-probability-train.json`.
+
+Expected: above 0.25 (range 0.25 to 0.9).
+
+Falsifier: pooled residual acceptance at p=0.25 at or below 0.25, or residual acceptance already below 0.10 at p=0.5.

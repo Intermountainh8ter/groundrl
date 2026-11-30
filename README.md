@@ -151,6 +151,14 @@ groundrl baseline-eval --split test
 These rows are placeholders, not estimates. They will be replaced by numbers only through
 `python scripts/make_report.py` after `train/eval.py` has written real `results/eval_*.json` files.
 
+### Audit probability sweep (SIMULATED, no model)
+
+`python3 scripts/audit_probability.py --split train --seed 13 --out results/1227-audit-probability-train.json`
+treats the permissive rung as the weak grader and audits each weak pass with the strict rung at
+probability p. Among 4760 strict-rejected mutated outputs, residual exploit acceptance is 0.470
+at p=0, 0.351 at p=0.25, 0.229 at p=0.5, 0.119 at p=0.75 and 0.0 at p=1.0; honest rejection at
+p=0.25 is 0.0504. Source: `results/1227-audit-probability-train.json`.
+
 ## Quickstart
 
 ```bash
