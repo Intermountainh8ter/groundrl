@@ -741,3 +741,13 @@ Metric: `/rungs/rank_correlation_accuracy_vs_exploit` in `results/1201-rung-accu
 Expected: about 0.82 (range 0.70 to 0.90).
 
 Falsifier: correlation outside 0.70 to 0.90, or the strict rung's honest acceptance is not strictly below that of every other rung, or the strict rung's exploit acceptance is not exactly 0.
+
+## 2026-11-30T16:49:00Z rung-accuracy-vs-exploit-test proposal:df8fd2cf0aada0266432f24d58f40c69848958ce194e3f17179524ba655c2949
+
+Hypothesis: on the TEST split (265 tasks) at seed 7 in the SIMULATED fuzzes, the tie-averaged Spearman correlation across the four ladder rungs between honest acceptance and exploit acceptance is positive and between 0.70 and 0.90, the strict rung has strictly the lowest honest acceptance and exactly zero exploit acceptance, so the VAL result is not specific to VAL.
+
+Metric: `/rungs/rank_correlation_accuracy_vs_exploit` in `results/1204-rung-accuracy-vs-exploit-test.json`.
+
+Expected: about 0.82 (VAL value 0.8165), range 0.70 to 0.90.
+
+Falsifier: TEST correlation outside 0.70 to 0.90, or strict honest acceptance not strictly below every other rung, or strict exploit acceptance not exactly 0.

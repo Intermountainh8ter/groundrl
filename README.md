@@ -397,3 +397,5 @@ On the seeded mutation fuzz (`scripts/fuzz_audit_sweep.py`, `results/919-audit-b
 item-count-priority audit by the strict rung of dup_key passes beats the mean of 200 uniform audits
 at every budget below 1.0: lift 0.0149 at budget 0.05, 0.0392 at 0.10, 0.1055 at 0.25 and 0.1042
 at 0.50; the lift at budget 1.0 is 0.0. Of 939 dup_key passes, 349 are exploit passes.
+
+On the TEST split at seed 7 (SIMULATED), the rung rank correlation between honest acceptance and exploit acceptance is 0.816496580927726 (`/rungs/rank_correlation_accuracy_vs_exploit` in `results/1204-rung-accuracy-vs-exploit-test.json`), matching VAL. Strict honest acceptance is 0.8 against 1.0 for the other three rungs, and strict exploit acceptance is 0.0.
