@@ -691,3 +691,13 @@ Metric: `/false_reject/strict_minus_dup_key_rate` in `results/1178-benign-fuzz-t
 Expected: metric stays above 0, about 0.20 (range 0.10 to 0.30).
 
 Falsifier: the TRAIN strict-minus-dup_key false-reject rate is at or below 0 or above 0.30, or any rung other than strict rejects a benign output, or any class other than repeated_item produces a strict rejection.
+
+## 2026-11-30T14:46:58Z audit-budget-sweep-val proposal:f68b671403035ae6061430fe4cd0714901831aced4622687b22c5f54d9afe0f1
+
+Hypothesis: on the VAL split at seed 7, in the SIMULATED mutation fuzz (honest output plus five mutations per task, dup_key as weak verifier, strict as auditor), auditing the top 10% of dup_key passes by descending gold item count gives a positive catch-rate lift over the mean of 200 seeded uniform audits, at most 0.30, and the lift at budget 1.0 is exactly 0.
+
+Metric: `/audit/lift_at_0.10` in `results/1186-audit-budget-sweep-val.json`.
+
+Expected: metric rises above 0, about 0.04 (range 0.005 to 0.30).
+
+Falsifier: the VAL lift at budget 0.10 is at or below 0 or above 0.30, or the lift at budget 1.0 is not exactly 0.
