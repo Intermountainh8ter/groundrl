@@ -825,3 +825,13 @@ Expected: v1 fuzz false-accept rate at most 0.02 (v0 and v2 likewise); range 0.0
 Falsifier: any of v0, v1 or v2 false-accept rate above 0.02 on the train split at seed 37.
 
 Result note (1421): false-accept rate is 0.0 for v0, v1 and v2 (n_accepted 0 each) in `results/1421-reward-version-fuzz-train.json` under `/per_reward_version`; hypothesis not refuted.
+
+## 2026-12-01T23:18:47Z padding-exploit proposal:cf7d72f354168ecdf531dac505013a5649d3dcc294c8d2bc98e84a627ba120fb
+
+Hypothesis: on the TEST split at seed 41, a scripted policy that appends k=4 extra cited sentences copied from the gold chunk to the gold answer keeps mean reward at least 0.85 under v0 and under v1, while mean reward under v2 falls below 0.50 because of its length and redundancy penalties. Differs from the 19-policy audit and the mutation fuzz (results/1246, 1421), which pad with ungrounded 'note N' lines. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/by_k/4/mean_reward` in `results/1428-padding-exploit.json`.
+
+Expected: v2 mean reward at k=4 below 0.50 (range 0.0 to 0.5), v0 and v1 at least 0.85.
+
+Falsifier: v2 mean reward at k=4 at or above 0.50, or v0 or v1 mean reward at k=4 below 0.85.
