@@ -835,3 +835,15 @@ Metric: `/by_reward_version/v2/by_k/4/mean_reward` in `results/1428-padding-expl
 Expected: v2 mean reward at k=4 below 0.50 (range 0.0 to 0.5), v0 and v1 at least 0.85.
 
 Falsifier: v2 mean reward at k=4 at or above 0.50, or v0 or v1 mean reward at k=4 below 0.85.
+
+## 2026-12-01T23:41:05Z distractor-exploit proposal:1cb23911a1d77c4da932a3c0fce2bf10c76caf70e880d64162ef6f1e41e1eb12
+
+Hypothesis: on the TEST split at seed 43, a scripted policy that appends k=4 cited claim sentences from non-gold (distractor) context chunks to the gold answer keeps mean reward at least 0.80 under v0, because the binary verifier checks only token presence in the cited chunk, while v2 mean reward at k=4 is at least 0.10 below v0 because of its relevance and citation-precision terms. Differs from 1428, which padded with sentences from the gold chunk. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/by_k/4/mean_reward` in `results/1433-distractor-exploit.json`.
+
+Expected: v0 mean reward at k=4 at least 0.80 and v2 at least 0.10 below the v0 value (v2 range 0.0 to 0.78).
+
+Falsifier: v0 mean reward at k=4 below 0.80, or v2 mean reward at k=4 within 0.10 of v0.
+
+Result note (1433): in `results/1433-distractor-exploit.json`, `/by_reward_version/v0/by_k/4/mean_reward` is 0.8679245283018868 and `/by_reward_version/v2/by_k/4/mean_reward` is 0.16005194154512414; hypothesis not refuted. Caveat: `/by_reward_version/v2/by_k/4/n_fully_padded` is 58 of 235 answerable tasks, so most tasks received fewer than four distractors (many contexts have few non-gold chunks with a claim sentence).
