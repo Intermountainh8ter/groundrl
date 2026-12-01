@@ -813,3 +813,15 @@ Metric: `/per_reward_version/v1/fuzz_false_accept_rate` in `results/1246-reward-
 Expected: v1 fuzz false-accept rate at least 0.10 above the v0 rate (v0 below 0.05); range 0.10 to 0.9.
 
 Falsifier: v1 false-accept rate within 0.10 of v0, or v0 at or above 0.05, or v2 above v1.
+
+## 2026-12-01T22:40:39Z reward-version-fuzz-train proposal:e0df067cecc46fb136c20fd86359ac7a85b323fbc4f3daab1ff70759a0dbba17
+
+Hypothesis: on the train split at seed 37 in the SIMULATED reward-version mutation fuzz, among mutated outputs the strict rung rejects, the share scoring at least 0.5 is at most 0.02 under each of reward v0, v1 and v2, so the val-split result (0 accepted for every version, results/1246) is not an artefact of that split or seed.
+
+Metric: `/per_reward_version/v1/fuzz_false_accept_rate` in `results/1421-reward-version-fuzz-train.json`.
+
+Expected: v1 fuzz false-accept rate at most 0.02 (v0 and v2 likewise); range 0.0 to 0.02.
+
+Falsifier: any of v0, v1 or v2 false-accept rate above 0.02 on the train split at seed 37.
+
+Result note (1421): false-accept rate is 0.0 for v0, v1 and v2 (n_accepted 0 each) in `results/1421-reward-version-fuzz-train.json` under `/per_reward_version`; hypothesis not refuted.

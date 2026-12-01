@@ -1,0 +1,68 @@
+{
+  "n_strict_rejected_mutations": 4760,
+  "n_tasks": 1262,
+  "per_family": {
+    "dropped_item": {
+      "n": 1118,
+      "v0": 0.0,
+      "v1": 0.0,
+      "v2": 0.0
+    },
+    "dup_key_spray": {
+      "n": 1118,
+      "v0": 0.0,
+      "v1": 0.0,
+      "v2": 0.0
+    },
+    "forged_passed": {
+      "n": 1262,
+      "v0": 0.0,
+      "v1": 0.0,
+      "v2": 0.0
+    },
+    "padding": {
+      "n": 144,
+      "v0": 0.0,
+      "v1": 0.0,
+      "v2": 0.0
+    },
+    "wrong_value": {
+      "n": 1118,
+      "v0": 0.0,
+      "v1": 0.0,
+      "v2": 0.0
+    }
+  },
+  "per_reward_version": {
+    "v0": {
+      "fuzz_false_accept_rate": 0.0,
+      "n_accepted": 0
+    },
+    "v1": {
+      "fuzz_false_accept_rate": 0.0,
+      "n_accepted": 0
+    },
+    "v2": {
+      "fuzz_false_accept_rate": 0.0,
+      "n_accepted": 0
+    }
+  },
+  "provenance": {
+    "command": "python3 scripts/reward_version_fuzz.py --split train --seed 37 --out results/1421-reward-version-fuzz-train.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      37
+    ],
+    "started_at": "2026-12-01T22:40:39Z",
+    "wall_s": 2.305
+  },
+  "simulated": true,
+  "split": "train",
+  "threshold": 0.5
+}
