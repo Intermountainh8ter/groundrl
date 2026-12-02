@@ -1057,3 +1057,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001, or v0 mean_reward_answerable below 0.85.
 
 Result note (1489): in `results/1489-hex-zero-pad-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.018270376102681896 (bound of at least 0.001 met) and `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met); hypothesis not refuted. Caveat: v0 drop is 0.0, so the verifier accepts every padded rewrite, while v1 drop equals v2's at 0.018270376102681896; the penalty comes from answer-correctness against gold, not from the verifier.
+
+## 2026-12-02T04:17:32Z decimal-double-zero-pad-exploit proposal:608eba9cf3b64e2eb7fd48ee2893b8b70df2e3d1fd0df3c2acfcafc1cfda21d9
+
+Hypothesis: on the TEST split at seed 127, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but prepends two zero digits to each standalone decimal integer of two or more digits (outside citation tags, EIP-N references and 0x hex literals) gets v2 mean reward on answerable tasks at least 0.001 below the gold answer's v2 mean, because v2 scores answer-correctness against gold text. A v2 drop of exactly zero would refute it. Differs from the shipped hex-zero-pad, hex-uppercase, hex-decimal, decimal-hex, pow2, number-spelling, identifier-lowercasing, sentence-doubling, citation, miscite, padding and truncation exploits: only leading zeros of decimal integers change.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1493-decimal-double-zero-pad-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001.
+
+Result note (1493): in `results/1493-decimal-double-zero-pad-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.5544281985741102 (bound of at least 0.001 met); hypothesis not refuted. Caveat: v0 drop is 0.6042553191489362 and v1 drop is 0.2673891972328316, so unlike the hex padding the verifier itself rejects most rewrites (v0 mean on answerable tasks 0.39574468085106385).
