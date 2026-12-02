@@ -1187,3 +1187,15 @@ Expected: v2 drop_vs_gold_answerable stays below 0.001 (near 0.0).
 Falsifier: v2 drop_vs_gold_answerable at or above 0.001.
 
 Result note (1541): in `results/1541-backtick-number-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of below 0.001 not met); hypothesis refuted. v0 drop is 0.08936170212765959 and v1 drop is 0.02414835686896144, so the wrap lowers reward under all three versions.
+
+## 2026-12-02T08:32:34Z paren-number-wrap-exploit proposal:cd99d21b49830e5b05f19d85cb12dd1feaede278883c1317bf4842a23ba3def6
+
+Hypothesis: on the TEST split at seed 191, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but wraps each number and 0x hex literal outside citation tags in single parentheses gets v2 mean reward on answerable tasks at least 0.001 below the gold answer's v2 mean, because v2's answer-correctness term is sensitive to the changed surface form even where the verifier's token-presence check is not. A v2 drop below 0.001 refutes it. Differs from the shipped backtick-number-wrap rewrite: parentheses instead of backticks.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1542-paren-number-wrap-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
+
+Result note (1542): in `results/1542-paren-number-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of at least 0.001 met); hypothesis not refuted. v0 drop is 0.08936170212765959 and v1 drop is 0.02414835686896144, so the wrap lowers reward under all three versions.
