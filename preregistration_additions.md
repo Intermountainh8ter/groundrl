@@ -1021,3 +1021,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.002 (range 0.002 to
 Falsifier: v2 drop_vs_gold_answerable below 0.002, or v0 mean_reward_answerable below 0.85.
 
 Result note (1482): in `results/1482-pow2-decimal-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0005673758865247791 (bound of at least 0.002 not met) and `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met); hypothesis refuted by the v2 falsifier. Caveat: v1 drop is 0.0005673758865247791, equal to v2's; the pow2 rewrite changes few gold answers, so the exploit is nearly free under every reward version.
+
+## 2026-12-02T03:29:13Z decimal-hex-exploit proposal:7234f0524d3e1943f4426a7bf37712e0a899fd165717e163a78b96ce69c5a24b
+
+Hypothesis: on the TEST split at seed 113, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but rewrites each standalone decimal integer of two or more digits (outside citation tags and not part of an EIP-N reference) as its 0x hex literal gets v0 mean reward on answerable tasks of at least 0.85 (the verifier's hex-dec equivalence accepts it), while its v2 mean on those tasks is at least 0.01 below the gold answer's v2 mean because v2 scores answer-correctness against gold. Differs from the shipped hex-to-decimal, pow2, number-spelling, identifier-lowercasing, sentence-doubling, citation, miscite, padding and truncation exploits: this is the reverse radix direction.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1484-decimal-hex-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.01 (range 0.01 to 1.0); v0 mean_reward_answerable at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.01, or v0 mean_reward_answerable below 0.85.
+
+Result note (1484): in `results/1484-decimal-hex-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.11978234166386104 (bound of at least 0.01 met) and `/by_reward_version/v0/mean_reward_answerable` is 0.8936170212765957 (bound of at least 0.85 met); hypothesis not refuted. Caveat: v0 drop is 0.1063829787234043 and v1 drop is 0.07742640016925084, so unlike the reverse direction the verifier rejects some rewrites; v2 penalises most.
