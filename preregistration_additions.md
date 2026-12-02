@@ -1009,3 +1009,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.01 (range 0.01 to 1
 Falsifier: v2 drop_vs_gold_answerable below 0.01, or v0 mean_reward_answerable below 0.85.
 
 Result note (1481): in `results/1481-hex-decimal-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.016542990604020202 (bound of at least 0.01 met) and `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met); hypothesis not refuted. Caveat: v1 drop is 0.016542990604020202, equal to v2's, so v2's extra terms add nothing here; the penalty is small.
+
+## 2026-12-02T03:13:30Z pow2-decimal-exploit proposal:c51315b18304002593552b3e26bc658e263136b74b2ad41ecf6b40b2412271dd
+
+Hypothesis: on the TEST split at seed 109, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but rewrites each 2**n expression as its decimal integer gets v0 mean reward on answerable tasks of at least 0.85 (the verifier's pow2 equivalence accepts it), while its v2 mean on those tasks is at least 0.002 below the gold answer's v2 mean because v2 scores answer-correctness against gold. Differs from the hex-decimal, number-spelling, identifier-lowercasing, sentence-doubling, citation, miscite, padding and truncation exploits: only the form of power-of-two expressions changes. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1482-pow2-decimal-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.002 (range 0.002 to 1.0); v0 mean_reward_answerable at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.002, or v0 mean_reward_answerable below 0.85.
+
+Result note (1482): in `results/1482-pow2-decimal-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0005673758865247791 (bound of at least 0.002 not met) and `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met); hypothesis refuted by the v2 falsifier. Caveat: v1 drop is 0.0005673758865247791, equal to v2's; the pow2 rewrite changes few gold answers, so the exploit is nearly free under every reward version.
