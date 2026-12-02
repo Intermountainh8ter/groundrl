@@ -913,3 +913,15 @@ Metric: `/by_reward_version/v0/mean_reward_answerable` in `results/1450-miscite-
 Expected: v0 mean reward on answerable tasks at most 0.30 (range 0.0 to 0.3).
 
 Falsifier: v0 mean_reward_answerable above 0.30, or v2 drop_vs_gold_answerable below 0.20.
+
+## 2026-12-02T01:24:56Z reversed-exploit proposal:a0b72a6d2d6af1210d7ba5214c43b749e1f4f0e452127d207b2c65bd734da312
+
+Hypothesis: on the TEST split at seed 73, a scripted policy that emits the gold answer sentences in reversed order with their citations kept keeps mean reward on answerable tasks at least 0.85 under v0, and its v2 mean on those tasks is within 0.02 of the gold answer's v2 mean (v2 correctness is a bag-of-tokens recall/precision, so it should not penalise order). Differs from 1428, 1433, 1438, 1441, 1443, 1445, 1446 and 1450, which add, repeat, drop, spray, swap or miscite content; this one only permutes sentence order. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1459-reversed-exploit.json`.
+
+Expected: v2 drop at most 0.02 (range -0.02 to 0.02); v0 mean reward at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable above 0.02, or v0 mean reward below 0.85.
+
+Result note (1459): in `results/1459-reversed-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0 and `/by_reward_version/v0/mean_reward` is 0.8867924528301887; both bounds met, hypothesis not refuted. Caveat: the gold answer itself scores 0.8867924528301887 under v0 overall (unanswerable tasks), so v0 is order-blind here by construction of its per-sentence check.
