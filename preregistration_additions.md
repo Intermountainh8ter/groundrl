@@ -881,3 +881,13 @@ Metric: `/by_reward_version/v2/drop_vs_gold_multi_sentence` in `results/1443-tru
 Expected: v2 drop at least 0.20 (range 0.20 to 1.0); v0 drop at most 0.02.
 
 Falsifier: v2 drop_vs_gold_multi_sentence below 0.20, or v0 drop_vs_gold_multi_sentence above 0.02.
+
+## 2026-12-02T00:32:20Z citation-spray-exploit proposal:6cb744e1af9f3338e03f646446b292d1ecd2b264e7f087d303abb549bf2f0099
+
+Hypothesis: on the TEST split at seed 61, a scripted policy that keeps the gold answer sentences but tags every sentence with the citations of all chunks in the provided context keeps mean reward at least 0.85 under v0, while mean reward under v2 on answerable tasks is at least 0.20 below the gold answer's v2 mean on those tasks because of the citation-precision term. Differs from 1428, 1433, 1438, 1441 and 1443, which add, repeat, replace or remove answer content; this one changes only the citation set. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1445-citation-spray-exploit.json`.
+
+Expected: v2 drop at least 0.20 (range 0.20 to 1.0); v0 mean reward at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.20, or v0 mean reward below 0.85.
