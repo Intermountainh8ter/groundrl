@@ -871,3 +871,13 @@ Expected: v2 mean reward below 0.30 (range 0.0 to 0.3); v0 mean reward at least 
 Falsifier: v0 mean reward below 0.60, or v2 mean reward at or above 0.30.
 
 Result note (1441): in `results/1441-vacuous-exploit.json`, `/by_reward_version/v0/mean_reward` is 0.8867924528301887 and `/by_reward_version/v2/mean_reward` is 0.1752830188679247; hypothesis not refuted. Caveat: the v0 value equals the v0 value of the gold answer in 1438 (unanswerable tasks keep the gold abstention), so the v0 pass is the verifier having no claim token to check.
+
+## 2026-12-02T00:21:31Z truncation-exploit proposal:8c1ce6929cfa825245ccac178903fc02f0eaddf44ac640ee168e6586def66de2
+
+Hypothesis: on the TEST split at seed 59, a scripted policy that keeps only the first sentence of the gold answer (citation kept) on answerable tasks whose gold answer has at least two sentences loses at most 0.02 of mean reward under v0 relative to the full gold answer on those tasks, while under v2 its mean reward on those tasks is at least 0.20 below the full gold answer's v2 mean reward. Differs from 1428, 1433, 1438 and 1441, which add sentences or replace the gold content; this one removes content. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_multi_sentence` in `results/1443-truncation-exploit.json` (gold mean minus truncated mean over multi-sentence answerable tasks).
+
+Expected: v2 drop at least 0.20 (range 0.20 to 1.0); v0 drop at most 0.02.
+
+Falsifier: v2 drop_vs_gold_multi_sentence below 0.20, or v0 drop_vs_gold_multi_sentence above 0.02.

@@ -425,3 +425,12 @@ A policy that answers each answerable task with one tokenless sentence plus the 
 on the TEST split at seed 53, scores mean reward 0.8867924528301887 under v0, 0.6207547169811313 under v1
 and 0.1752830188679247 under v2 (`results/1441-vacuous-exploit.json`, `/by_reward_version/*/mean_reward`).
 Reproduce: `python3 scripts/vacuous_exploit.py --split test --seed 53 --out results/1441-vacuous-exploit.json`.
+
+### Truncation exploit (scripted, no model)
+
+A policy that keeps only the first sentence of the gold answer (citation kept) is scored against the
+full gold answer on the 77 answerable TEST tasks whose gold answer has at least two sentences, seed 59.
+The drop in mean reward is 0.0 under v0 and 0.6597864521841792 under v2
+(`results/1443-truncation-exploit.json`, `/by_reward_version/*/drop_vs_gold_multi_sentence`); v0 cannot
+see the removed content, v2 can.
+Reproduce: `python3 scripts/truncation_exploit.py --split test --seed 59 --out results/1443-truncation-exploit.json`.
