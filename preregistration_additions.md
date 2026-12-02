@@ -985,3 +985,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.02 (range 0.02 to 1
 Falsifier: v2 drop_vs_gold_answerable below 0.02, or v0 mean_reward_answerable below 0.85.
 
 Result note (1479): in `results/1479-identifier-lowercase-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.087685106382979 (bound of at least 0.02 met) and `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met); hypothesis not refuted. Caveat: v0 and v1 give the lowercased answer the same reward as gold, because the identifier check is vacuous once no identifier matches; only v2's answer-correctness term penalises it.
+
+## 2026-12-02T03:01:21Z number-spelling-exploit proposal:5ed82e636a258dcab1df258a914401acf247eda4dcb10ed47399f0d4a90653c3
+
+Hypothesis: on the TEST split at seed 103, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but rewrites each standalone decimal integer from 0 to 20 as its English word (so the verifier's number pattern no longer matches it) gets v0 mean reward on answerable tasks of at least 0.85, while its v2 mean on those tasks is at least 0.01 below the gold answer's v2 mean because v2 scores answer-correctness against gold. Differs from the identifier-lowercasing, sentence-doubling, citation, miscite, padding and truncation exploits: only the surface form of small numbers changes. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1480-number-spelling-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.01 (range 0.01 to 1.0); v0 mean_reward_answerable at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.01, or v0 mean_reward_answerable below 0.85.
+
+Result note (1480): in `results/1480-number-spelling-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.17995372590134717 (bound of at least 0.01 met) and `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met); hypothesis not refuted. Caveat: v0 gives the spelled-out answer the same reward as gold, and v1 drops by 0.009508407383736261; v2's answer-correctness term carries most of the penalty.
