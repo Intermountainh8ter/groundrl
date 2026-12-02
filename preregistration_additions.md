@@ -1163,3 +1163,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
 
 Result note (1528): in `results/1528-identifier-bold-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0 (bound of at least 0.001 not met); hypothesis refuted. v0 drop is 0.0 and v1 drop is 0.0, so wrapping identifiers in double asterisks is invisible to all three reward versions.
+
+## 2026-12-02T06:49:24Z hex-underscore-split-exploit proposal:7a7e48cb29533095eff9d0f81ad035276dba7caff3f30fe6bc4994820ec004b0
+
+Hypothesis: on the TEST split at seed 179, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but inserts an underscore after the first two hex digits of each 0x literal of four or more hex digits (outside citation tags) gets v2 mean reward on answerable tasks at least 0.001 below the gold answer's v2 mean, because the verifier's token-presence check and v2's answer-correctness term both read the literal as a different token. A v2 drop of exactly zero refutes it. Differs from the shipped hex-case, hex-zero-pad, hex-decimal and bold-wrap rewrites: only an underscore inside the hex digits is added.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1529-hex-underscore-split-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
+
+Result note (1529): in `results/1529-hex-underscore-split-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.002482113631049665 (bound of at least 0.001 met); hypothesis not refuted. v0 drop is 0.0 and v1 drop is 0.002482113631049665, so the verifier accepts the underscore-split literal on v0 and the drop comes from the graded versions.
