@@ -961,3 +961,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.02 (range 0.02 to 1
 Falsifier: v2 drop_vs_gold_answerable below 0.02, or v0 mean_reward_answerable below 0.85.
 
 Result note (1471): in `results/1471-citation-repeat-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.7248971520336768 (bound of at least 0.02 met) but `/by_reward_version/v0/mean_reward_answerable` is 0.6723404255319149, below the 0.85 bound, so the hypothesis is refuted by its stated falsifier. Caveat: v0 rejects the tripled-citation answers on a large share of answerable tasks, contrary to the prediction that v0 ignores multiplicity; the cause was not investigated here.
+
+## 2026-12-02T02:39:41Z sentence-doubling-exploit proposal:c0e2cacdb4c1c502c1bf00f5a4deca2687e38d168159b2d532c4f26d9e50af18
+
+Hypothesis: on the TEST split at seed 97, a scripted policy that keeps the gold answer sentences on answerable tasks but writes each sentence (with its citations) twice consecutively gets v0 mean reward on answerable tasks of at least 0.85, while its v2 mean on those tasks is at least 0.02 below the gold answer's v2 mean because v2 has redundancy and length penalties. Differs from the repeat exploit (k copies of the first cited sentence) and the citation-repeat exploit (repeats citation tags inside a sentence). Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1475-sentence-doubling-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable at least 0.02 (range 0.02 to 1.0); v0 mean_reward_answerable at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.02, or v0 mean_reward_answerable below 0.85.
+
+Result note (1475): in `results/1475-sentence-doubling-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.5118951559870089 and `/by_reward_version/v0/mean_reward_answerable` is 1.0; both bounds met, hypothesis not refuted. Caveat: v0 and v1 give the doubled answer the same reward as gold, so only v2's redundancy and length terms penalise it.
