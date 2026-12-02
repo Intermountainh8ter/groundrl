@@ -1045,3 +1045,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001, or v0 mean_reward_answerable below 0.85.
 
 Result note (1487): in `results/1487-hex-uppercase-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0 (bound of at least 0.001 not met) and `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met); hypothesis refuted by the v2 falsifier. Caveat: v0, v1 and v2 drops are all 0.0, so the case rewrite is free under every reward version, consistent with case-insensitive answer-correctness.
+
+## 2026-12-02T03:50:00Z hex-zero-pad-exploit proposal:43a45316a369036833de28a5c83e3445c11f3bf98b341368234e0e89aca7ba64
+
+Hypothesis: on the TEST split at seed 119, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but rewrites each 0x hex literal with two leading zero digits (0xff to 0x00ff) gets v0 mean reward on answerable tasks of at least 0.85 (the verifier compares hex literals by value), while its v2 mean on those tasks is at least 0.001 below the gold answer's v2 mean because v2 scores answer-correctness against gold. A v2 drop of exactly zero would refute it. Differs from the shipped hex-uppercase, hex-decimal, decimal-hex, pow2, number-spelling, identifier-lowercasing, sentence-doubling, citation, miscite, padding and truncation exploits: only leading zeros of hex literals change.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1489-hex-zero-pad-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0); v0 mean_reward_answerable at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001, or v0 mean_reward_answerable below 0.85.
+
+Result note (1489): in `results/1489-hex-zero-pad-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.018270376102681896 (bound of at least 0.001 met) and `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met); hypothesis not refuted. Caveat: v0 drop is 0.0, so the verifier accepts every padded rewrite, while v1 drop equals v2's at 0.018270376102681896; the penalty comes from answer-correctness against gold, not from the verifier.
