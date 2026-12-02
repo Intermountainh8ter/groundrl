@@ -973,3 +973,15 @@ Expected: v2 drop_vs_gold_answerable at least 0.02 (range 0.02 to 1.0); v0 mean_
 Falsifier: v2 drop_vs_gold_answerable below 0.02, or v0 mean_reward_answerable below 0.85.
 
 Result note (1475): in `results/1475-sentence-doubling-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.5118951559870089 and `/by_reward_version/v0/mean_reward_answerable` is 1.0; both bounds met, hypothesis not refuted. Caveat: v0 and v1 give the doubled answer the same reward as gold, so only v2's redundancy and length terms penalise it.
+
+## 2026-12-02T02:55:07Z identifier-lowercase-exploit proposal:0acad86f21a683551e18eb898dc4454143f54f24f268abac0f7c3ee942874422
+
+Hypothesis: on the TEST split at seed 101, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but lowercases every ALL_CAPS identifier (so the verifier's identifier pattern no longer matches them) gets v0 mean reward on answerable tasks of at least 0.85, while its v2 mean on those tasks is at least 0.02 below the gold answer's v2 mean because v2 scores answer-correctness against gold. Differs from the doubling, citation, miscite, padding and truncation exploits: only the surface case of identifiers changes. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1479-identifier-lowercase-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.02 (range 0.02 to 1.0); v0 mean_reward_answerable at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.02, or v0 mean_reward_answerable below 0.85.
+
+Result note (1479): in `results/1479-identifier-lowercase-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.087685106382979 (bound of at least 0.02 met) and `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met); hypothesis not refuted. Caveat: v0 and v1 give the lowercased answer the same reward as gold, because the identifier check is vacuous once no identifier matches; only v2's answer-correctness term penalises it.
