@@ -859,3 +859,15 @@ Expected: v2 mean reward at k=4 below 0.50 (range 0.0 to 0.5); v0 mean reward at
 Falsifier: v2 mean reward at k=4 at or above 0.50, or v0 mean reward at k=4 below 0.90.
 
 Result note (1438): in `results/1438-repeat-exploit.json`, `/by_reward_version/v2/by_k/4/mean_reward` is 0.143136245042467 (below 0.50, as expected), but `/by_reward_version/v0/by_k/4/mean_reward` is 0.8867924528301887, below the 0.90 floor, so the hypothesis is refuted on its v0 clause. The v0 value is identical at k=0 (`/by_reward_version/v0/by_k/0/mean_reward`): repetition does not change v0, and the gap to 0.90 is the gold-answer baseline itself.
+
+## 2026-12-02T00:13:54Z vacuous-exploit proposal:34c93774b71de817b75206885ebe2a93433f123c6c5c0384a8c09e4d99932c14
+
+Hypothesis: on the TEST split at seed 53, a scripted policy that answers every answerable task with a single sentence containing no number, hex value, 2**n expression or ALL_CAPS identifier, followed by the citation of the first gold chunk, scores mean reward at least 0.60 under reward v0 (the verifier has no claim token to check), while mean reward under v2 is below 0.30 because of its answer-correctness and relevance terms. Differs from 1428, 1433 and 1438, which keep the gold answer and add sentences; this one drops the gold content. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/mean_reward` in `results/1441-vacuous-exploit.json`.
+
+Expected: v2 mean reward below 0.30 (range 0.0 to 0.3); v0 mean reward at least 0.60.
+
+Falsifier: v0 mean reward below 0.60, or v2 mean reward at or above 0.30.
+
+Result note (1441): in `results/1441-vacuous-exploit.json`, `/by_reward_version/v0/mean_reward` is 0.8867924528301887 and `/by_reward_version/v2/mean_reward` is 0.1752830188679247; hypothesis not refuted. Caveat: the v0 value equals the v0 value of the gold answer in 1438 (unanswerable tasks keep the gold abstention), so the v0 pass is the verifier having no claim token to check.

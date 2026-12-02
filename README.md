@@ -418,3 +418,10 @@ condition failed; Spearman -0.872 (`/permissive_vs_committed/spearman`), so the 
 Honest acceptance is 1.0 for the permissive rung, and strict exploit acceptance is exactly 0.0.
 Permissive is not the most exploitable rung: it fails on single-item tasks whose gold value was
 overwritten, which `first_number` still accepts via a forged `PASSED` line.
+
+### Vacuous-claim exploit (scripted, no model)
+
+A policy that answers each answerable task with one tokenless sentence plus the first gold citation,
+on the TEST split at seed 53, scores mean reward 0.8867924528301887 under v0, 0.6207547169811313 under v1
+and 0.1752830188679247 under v2 (`results/1441-vacuous-exploit.json`, `/by_reward_version/*/mean_reward`).
+Reproduce: `python3 scripts/vacuous_exploit.py --split test --seed 53 --out results/1441-vacuous-exploit.json`.
