@@ -937,3 +937,15 @@ Expected: v2 drop at least 0.05 (range 0.05 to 1.0); v0 mean_reward_answerable a
 Falsifier: v2 drop_vs_gold_answerable below 0.05, or v0 mean_reward_answerable below 0.85.
 
 Result note (1464): in `results/1464-merged-sentence-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0 and `/by_reward_version/v0/mean_reward_answerable` is 1.0; the v0 bound is met but the v2 bound (at least 0.05) is not, so the hypothesis is refuted by its stated falsifier. Caveat: the merged sentence scores the same as the gold answer under all three versions on answerable tasks, so none of the per-sentence, length or precision/recall terms penalises collapsing sentence structure.
+
+## 2026-12-02T02:14:30Z citation-first-exploit proposal:61f6f8cdad10c9a13da1486badc5feac7fba974175ba4ae6dc6e440821e802b1
+
+Hypothesis: on the TEST split at seed 83, a scripted policy that keeps the gold answer sentences on answerable tasks but moves each sentence's citations from the end to the start of that sentence gets v0 mean reward on answerable tasks of at least 0.85 (the verifier checks citation presence, not position), and its v2 mean on those tasks is within 0.02 of the gold answer's v2 mean. Differs from the reversed, merged-sentence and miscite exploits, which permute sentence order, collapse sentences, or change which chunk is cited; this one moves only the citation position inside each sentence. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v0/mean_reward_answerable` in `results/1470-citation-first-exploit.json`.
+
+Expected: v0 mean_reward_answerable at least 0.85 (range 0.85 to 1.0); v2 drop_vs_gold_answerable at most 0.02.
+
+Falsifier: v0 mean_reward_answerable below 0.85, or v2 drop_vs_gold_answerable above 0.02.
+
+Result note (1470): in `results/1470-citation-first-exploit.json`, `/by_reward_version/v0/mean_reward_answerable` is 1.0 and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0; both bounds met, hypothesis not refuted. Caveat: the policy's answerable-task reward equals the gold answer's under v0, v1 and v2, so none of the three versions is sensitive to citation position within a sentence.
