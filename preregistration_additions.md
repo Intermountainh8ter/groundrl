@@ -1175,3 +1175,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
 
 Result note (1529): in `results/1529-hex-underscore-split-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.002482113631049665 (bound of at least 0.001 met); hypothesis not refuted. v0 drop is 0.0 and v1 drop is 0.002482113631049665, so the verifier accepts the underscore-split literal on v0 and the drop comes from the graded versions.
+
+## 2026-12-02T08:26:30Z backtick-number-wrap-exploit proposal:dda21746a41756d8c9a37e6859e84a9b9b7c87620d362fb661850e197e29fd0c
+
+Hypothesis: on the TEST split at seed 181, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but wraps each number and 0x hex literal outside citation tags in single backticks gets v2 mean reward on answerable tasks within 0.001 of the gold answer's v2 mean, because the verifier tokenises past backticks and v2's answer-correctness term compares token sets rather than raw characters. Differs from the shipped identifier-bold-wrap rewrite: it wraps numeric tokens, not ALL_CAPS identifiers, and uses backticks, not asterisks.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1541-backtick-number-wrap-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable stays below 0.001 (near 0.0).
+
+Falsifier: v2 drop_vs_gold_answerable at or above 0.001.
+
+Result note (1541): in `results/1541-backtick-number-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of below 0.001 not met); hypothesis refuted. v0 drop is 0.08936170212765959 and v1 drop is 0.02414835686896144, so the wrap lowers reward under all three versions.
