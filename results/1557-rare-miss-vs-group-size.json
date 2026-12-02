@@ -1,0 +1,58 @@
+{
+  "group_size": {
+    "16": {
+      "mixed_fraction": 0.99615,
+      "mixed_groups": 19923,
+      "rare_miss_groups": 12550,
+      "rare_miss_probability": 0.6299252120664559
+    },
+    "2": {
+      "mixed_fraction": 0.46635,
+      "mixed_groups": 9327,
+      "rare_miss_groups": 8212,
+      "rare_miss_probability": 0.8804545941889139
+    },
+    "4": {
+      "mixed_fraction": 0.8019,
+      "mixed_groups": 16038,
+      "rare_miss_groups": 13786,
+      "rare_miss_probability": 0.8595834892131189
+    },
+    "8": {
+      "mixed_fraction": 0.95905,
+      "mixed_groups": 19181,
+      "rare_miss_groups": 14961,
+      "rare_miss_probability": 0.7799906157134665
+    }
+  },
+  "params": {
+    "c_high": 0.8,
+    "c_low": 0.2,
+    "group_sizes": [
+      2,
+      4,
+      8,
+      16
+    ],
+    "groups": 20000,
+    "r_high": 0.05,
+    "r_low": 0.01,
+    "seed": 7
+  },
+  "provenance": {
+    "command": "python3 scripts/rare_miss.py --group-sizes 2 4 8 16 --groups 20000 --r-low 0.01 --r-high 0.05 --c-low 0.2 --c-high 0.8 --seed 7 --out results/1557-rare-miss-vs-group-size.json",
+    "data_sources": [
+      {
+        "license": "n/a",
+        "url": "none (synthetic draws from seeded uniform distributions)"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      7
+    ],
+    "started_at": "2026-12-02T09:48:48Z",
+    "wall_s": 0.033
+  },
+  "simulated": true
+}

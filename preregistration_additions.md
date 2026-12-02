@@ -1199,3 +1199,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
 
 Result note (1542): in `results/1542-paren-number-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of at least 0.001 met); hypothesis not refuted. v0 drop is 0.08936170212765959 and v1 drop is 0.02414835686896144, so the wrap lowers reward under all three versions.
+
+## 2026-12-02T09:48:36Z rare-miss-vs-group-size proposal:e1d4a5cf9f086e4c00e150f9217d816d533bf897ce821db61b5a1fa41ab50580
+
+Hypothesis: in a seeded simulation (no model) with a rare top-reward mode (probability r uniform 0.01 to 0.05, reward 1.0), a common partial mode (probability c uniform 0.2 to 0.8, reward 0.5) and the rest at reward 0, the share of mixed-reward groups (non-zero advantage) with no rare-mode sample is between 0.65 and 0.85 at group size 8 and above 0.45 at group size 16, so a non-degenerate group is not evidence the rare mode was sampled.
+
+Metric: `/group_size/8/rare_miss_probability` in `results/1557-rare-miss-vs-group-size.json`.
+
+Expected: rare_miss_probability at group size 8 is between 0.65 and 0.85 and falls monotonically as group size grows from 2 to 16.
+
+Falsifier: rare_miss_probability at group size 8 outside 0.65 to 0.85, or at group size 16 at or below 0.45, or not monotonically decreasing in group size.
+
+Result note (1557): in `results/1557-rare-miss-vs-group-size.json`, `/group_size/8/rare_miss_probability` is 0.7799906157134665 (range 0.65 to 0.85 met). Group size 16 is 0.6299252120664559 (above 0.45), group size 4 is 0.8595834892131189 and group size 2 is 0.8804545941889139, so the share falls monotonically; hypothesis not refuted.
