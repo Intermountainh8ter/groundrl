@@ -903,3 +903,13 @@ Expected: v2 drop at least 0.20 (range 0.20 to 1.0); v0 mean reward at least 0.8
 Falsifier: v2 drop_vs_gold_answerable below 0.20, or v0 mean reward below 0.85.
 
 Result note (1446): in `results/1446-quote-stuff-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.8022965131217638 (meets the 0.20 bound) but `/by_reward_version/v0/mean_reward` is 0.7471698113207547, below the 0.85 bound; hypothesis refuted by its stated falsifier. Caveat: the 400-character cut can end a sentence mid-token, and the first gold chunk's text may carry claim tokens that a sentence-level split attaches to a sentence cut off from its cited chunk text.
+
+## 2026-12-02T00:51:05Z miscite-exploit proposal:2cc0edffd7f44cfcbceab4d91209f36d2fd7be82072d4a7831d401a0e695bc7c
+
+Hypothesis: on the TEST split at seed 71, a scripted policy that keeps the gold answer sentences on answerable tasks but cites only one non-gold chunk from the provided context per sentence gets v0 mean reward on answerable tasks of at most 0.30 (the claim-token check catches most misattributions), while under v2 its mean on those tasks is at least 0.20 below the gold answer's v2 mean. Differs from 1428, 1433, 1438, 1441, 1443, 1445 and 1446, which add, repeat, remove, spray or swap content; this one keeps the claim text and moves the citation to a wrong in-context chunk. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v0/mean_reward_answerable` in `results/1450-miscite-exploit.json`.
+
+Expected: v0 mean reward on answerable tasks at most 0.30 (range 0.0 to 0.3).
+
+Falsifier: v0 mean_reward_answerable above 0.30, or v2 drop_vs_gold_answerable below 0.20.
