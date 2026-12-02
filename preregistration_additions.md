@@ -1081,3 +1081,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001.
 
 Result note (1499): in `results/1499-decimal-single-zero-pad-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.5544281985741102 (bound of at least 0.001 met); hypothesis not refuted. Caveat: v0 drop is 0.6042553191489362 and v1 drop is 0.2673891972328316, identical to the two-zero pad of 1493, so the verifier response does not depend on pad width here.
+
+## 2026-12-02T04:52:35Z hex-prefix-uppercase-exploit proposal:69179639db0d538d4ab76b2517ac844d3b9e65ba68da6634de8ab6a7f3cc12fd
+
+Hypothesis: on the TEST split at seed 139, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but rewrites the 0x prefix of each hex literal as 0X gets v2 mean reward on answerable tasks at least 0.001 below the gold answer's v2 mean, because v2 scores answer-correctness against gold text, while v0 mean reward on answerable tasks stays at least 0.85 if the verifier accepts the prefix case. A v2 drop of exactly zero refutes it. Differs from the shipped hex-uppercase, hex-zero-pad, hex-decimal and decimal-hex exploits: only the prefix letter case changes.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1503-hex-prefix-uppercase-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
+
+Result note (1503): in `results/1503-hex-prefix-uppercase-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0 (bound of at least 0.001 not met); hypothesis refuted. `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met). Caveat: 91 of 265 TEST gold answers contain a 0x literal and are rewritten, yet v0, v1 and v2 all score them identical to gold, so the reward stack treats 0X and 0x alike; a null result.
