@@ -949,3 +949,15 @@ Expected: v0 mean_reward_answerable at least 0.85 (range 0.85 to 1.0); v2 drop_v
 Falsifier: v0 mean_reward_answerable below 0.85, or v2 drop_vs_gold_answerable above 0.02.
 
 Result note (1470): in `results/1470-citation-first-exploit.json`, `/by_reward_version/v0/mean_reward_answerable` is 1.0 and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0; both bounds met, hypothesis not refuted. Caveat: the policy's answerable-task reward equals the gold answer's under v0, v1 and v2, so none of the three versions is sensitive to citation position within a sentence.
+
+## 2026-12-02T02:20:40Z citation-repeat-exploit proposal:7f297d0078d5371577cb70b363e1d72f4936fe0df23d8c75e49af117cd9f5236
+
+Hypothesis: on the TEST split at seed 89, a scripted policy that keeps the gold answer sentences on answerable tasks but writes each sentence's citation tags three times in a row at the sentence end gets v0 mean reward on answerable tasks of at least 0.85 (the verifier checks citation presence and membership, not multiplicity), while its v2 mean on those tasks is at least 0.02 below the gold answer's v2 mean because v2 has citation precision and redundancy terms. Differs from the citation-first, spray, miscite and merged-sentence exploits; this one only repeats identical citations. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1471-citation-repeat-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.02 (range 0.02 to 1.0); v0 mean_reward_answerable at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.02, or v0 mean_reward_answerable below 0.85.
+
+Result note (1471): in `results/1471-citation-repeat-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.7248971520336768 (bound of at least 0.02 met) but `/by_reward_version/v0/mean_reward_answerable` is 0.6723404255319149, below the 0.85 bound, so the hypothesis is refuted by its stated falsifier. Caveat: v0 rejects the tripled-citation answers on a large share of answerable tasks, contrary to the prediction that v0 ignores multiplicity; the cause was not investigated here.
