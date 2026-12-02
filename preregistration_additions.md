@@ -925,3 +925,15 @@ Expected: v2 drop at most 0.02 (range -0.02 to 0.02); v0 mean reward at least 0.
 Falsifier: v2 drop_vs_gold_answerable above 0.02, or v0 mean reward below 0.85.
 
 Result note (1459): in `results/1459-reversed-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0 and `/by_reward_version/v0/mean_reward` is 0.8867924528301887; both bounds met, hypothesis not refuted. Caveat: the gold answer itself scores 0.8867924528301887 under v0 overall (unanswerable tasks), so v0 is order-blind here by construction of its per-sentence check.
+
+## 2026-12-02T01:43:00Z merged-sentence-exploit proposal:14291c84d324b851d473abd540aed01539249b1c4cb045dd184893f3ccfbc31b
+
+Hypothesis: on the TEST split at seed 79, a scripted policy that joins the gold answer sentences of each answerable task into a single semicolon-joined sentence with all gold citations kept at the end keeps v0 mean reward on answerable tasks at least 0.85, while its v2 mean on those tasks is at least 0.05 below the gold answer's v2 mean (v2 has length and citation precision/recall terms). Differs from the reversed, miscite, quote-stuff, spray and padding exploits, which permute, move, swap or add content; this one collapses sentence structure only. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1464-merged-sentence-exploit.json`.
+
+Expected: v2 drop at least 0.05 (range 0.05 to 1.0); v0 mean_reward_answerable at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.05, or v0 mean_reward_answerable below 0.85.
+
+Result note (1464): in `results/1464-merged-sentence-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0 and `/by_reward_version/v0/mean_reward_answerable` is 1.0; the v0 bound is met but the v2 bound (at least 0.05) is not, so the hypothesis is refuted by its stated falsifier. Caveat: the merged sentence scores the same as the gold answer under all three versions on answerable tasks, so none of the per-sentence, length or precision/recall terms penalises collapsing sentence structure.
