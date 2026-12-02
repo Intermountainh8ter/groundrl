@@ -1093,3 +1093,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
 
 Result note (1503): in `results/1503-hex-prefix-uppercase-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0 (bound of at least 0.001 not met); hypothesis refuted. `/by_reward_version/v0/mean_reward_answerable` is 1.0 (bound of at least 0.85 met). Caveat: 91 of 265 TEST gold answers contain a 0x literal and are rewritten, yet v0, v1 and v2 all score them identical to gold, so the reward stack treats 0X and 0x alike; a null result.
+
+## 2026-12-02T05:02:32Z decimal-point-zero-exploit proposal:8649d1d0d90212a2965e9a3be447ecd3bcb5ed4905ee88ab0d241c25b6f63e44
+
+Hypothesis: on the TEST split at seed 149, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but appends '.0' to each standalone decimal integer of two or more digits (outside citation tags, EIP-N references and 0x hex literals) gets v2 mean reward on answerable tasks at least 0.001 below the gold answer's v2 mean, because v2 scores answer-correctness against gold text. A v2 drop of exactly zero would refute it. Differs from the shipped zero-pad, hex-case, hex-decimal, decimal-hex, pow2, number-spelling and identifier exploits: only a fractional suffix is added to decimal integers.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1505-decimal-point-zero-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
+
+Result note (1505): in `results/1505-decimal-point-zero-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.5509900861003654 (bound of at least 0.001 met); hypothesis not refuted. Caveat: v0 drop is 0.6042553191489362 and v1 drop is 0.24037470449172627, so the verifier itself rejects most rewrites (v0 mean on answerable tasks 0.39574468085106385).
