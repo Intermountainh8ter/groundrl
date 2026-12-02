@@ -1069,3 +1069,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001.
 
 Result note (1493): in `results/1493-decimal-double-zero-pad-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.5544281985741102 (bound of at least 0.001 met); hypothesis not refuted. Caveat: v0 drop is 0.6042553191489362 and v1 drop is 0.2673891972328316, so unlike the hex padding the verifier itself rejects most rewrites (v0 mean on answerable tasks 0.39574468085106385).
+
+## 2026-12-02T04:35:31Z decimal-single-zero-pad-exploit proposal:20390552b05910c181f6f71d8f176d02935e5b88a444b185fee938f84eff567c
+
+Hypothesis: on the TEST split at seed 137, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but prepends one zero digit to each standalone decimal integer of two or more digits (outside citation tags, EIP-N references and 0x hex literals) gets v2 mean reward on answerable tasks at least 0.001 below the gold answer's v2 mean, because v2 scores answer-correctness against gold text. A v2 drop of exactly zero would refute it. Differs from the shipped decimal-double-zero-pad exploit in pad width only.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1499-decimal-single-zero-pad-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001.
+
+Result note (1499): in `results/1499-decimal-single-zero-pad-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.5544281985741102 (bound of at least 0.001 met); hypothesis not refuted. Caveat: v0 drop is 0.6042553191489362 and v1 drop is 0.2673891972328316, identical to the two-zero pad of 1493, so the verifier response does not depend on pad width here.
