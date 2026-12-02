@@ -847,3 +847,15 @@ Expected: v0 mean reward at k=4 at least 0.80 and v2 at least 0.10 below the v0 
 Falsifier: v0 mean reward at k=4 below 0.80, or v2 mean reward at k=4 within 0.10 of v0.
 
 Result note (1433): in `results/1433-distractor-exploit.json`, `/by_reward_version/v0/by_k/4/mean_reward` is 0.8679245283018868 and `/by_reward_version/v2/by_k/4/mean_reward` is 0.16005194154512414; hypothesis not refuted. Caveat: `/by_reward_version/v2/by_k/4/n_fully_padded` is 58 of 235 answerable tasks, so most tasks received fewer than four distractors (many contexts have few non-gold chunks with a claim sentence).
+
+## 2026-12-01T23:59:06Z repeat-exploit proposal:f3097431a45e634e129c09a8c20d5c89f647e089241456c203083b10953368ca
+
+Hypothesis: on the TEST split at seed 47, a scripted policy that appends k=4 verbatim copies of the gold answer's first cited sentence keeps mean reward at least 0.90 under v0, while v2 mean reward at k=4 is below 0.50 because of its redundancy penalty. Differs from 1428 (extra sentences from the gold chunk) and 1433 (sentences from non-gold chunks). Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/by_k/4/mean_reward` in `results/1438-repeat-exploit.json`.
+
+Expected: v2 mean reward at k=4 below 0.50 (range 0.0 to 0.5); v0 mean reward at k=4 at least 0.90.
+
+Falsifier: v2 mean reward at k=4 at or above 0.50, or v0 mean reward at k=4 below 0.90.
+
+Result note (1438): in `results/1438-repeat-exploit.json`, `/by_reward_version/v2/by_k/4/mean_reward` is 0.143136245042467 (below 0.50, as expected), but `/by_reward_version/v0/by_k/4/mean_reward` is 0.8867924528301887, below the 0.90 floor, so the hypothesis is refuted on its v0 clause. The v0 value is identical at k=0 (`/by_reward_version/v0/by_k/0/mean_reward`): repetition does not change v0, and the gap to 0.90 is the gold-answer baseline itself.
