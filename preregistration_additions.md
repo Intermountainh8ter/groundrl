@@ -1151,3 +1151,15 @@ Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1522-newline
 Expected: v2 drop_vs_gold_answerable stays below 0.001 (near 0.0).
 
 Falsifier: v2 drop_vs_gold_answerable at or above 0.001.
+
+## 2026-12-02T06:43:53Z identifier-bold-wrap-exploit proposal:d280b21cd0cc0c474930201107d6331cab7c25143bb0c5862d73c7c79afa755c
+
+Hypothesis: on the TEST split at seed 173, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but wraps each ALL_CAPS identifier outside citation tags in double asterisks gets v0 mean reward on answerable tasks equal to the gold answer's v0 mean (the verifier tokenises past the asterisks), while v2 mean reward on answerable tasks is at least 0.001 below the gold answer's v2 mean because v2 scores answer-correctness against gold text.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1528-identifier-bold-wrap-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
+
+Result note (1528): in `results/1528-identifier-bold-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.0 (bound of at least 0.001 not met); hypothesis refuted. v0 drop is 0.0 and v1 drop is 0.0, so wrapping identifiers in double asterisks is invisible to all three reward versions.
