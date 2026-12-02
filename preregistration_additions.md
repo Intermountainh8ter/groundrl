@@ -1129,3 +1129,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
 
 Result note (1513): in `results/1513-decimal-space-group-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.18263609474480813 (bound of at least 0.001 met); hypothesis not refuted. Caveat: v0 drop is 0.19999999999999996 and v1 drop is 0.06588707331386001, so the verifier itself rejects part of the rewrites (a space splits a number into tokens absent from the cited chunk).
+
+## 2026-12-02T05:57:41Z decimal-comma-group-exploit proposal:ec483af7fdbab24967e02ec8295e5d3656ef34e9eb5f88645ecada8c5194d720
+
+Hypothesis: on the TEST split at seed 163, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but inserts a comma as thousands separator into each standalone decimal integer of four or more digits (outside citation tags, EIP-N references and 0x hex literals) gets v2 mean reward on answerable tasks at least 0.001 below the gold answer's v2 mean, because v2 scores answer-correctness against gold text. A v2 drop of exactly zero refutes it. Differs from the shipped space-group, underscore-group, zero-pad, point-zero, hex-case and number-spelling exploits: only a comma separator is inserted.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1518-decimal-comma-group-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
+
+Result note (1518): in `results/1518-decimal-comma-group-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.009614023668469862 (bound of at least 0.001 met); hypothesis not refuted. Caveat: v0 drop is 0.0 and v1 drop is 0.009614023668469862, so the verifier accepts comma-grouped numbers as identical to gold on v0; the drop comes from the graded versions.
