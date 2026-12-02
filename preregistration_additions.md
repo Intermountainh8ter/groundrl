@@ -891,3 +891,15 @@ Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1445-citatio
 Expected: v2 drop at least 0.20 (range 0.20 to 1.0); v0 mean reward at least 0.85.
 
 Falsifier: v2 drop_vs_gold_answerable below 0.20, or v0 mean reward below 0.85.
+
+## 2026-12-02T00:38:08Z quote-stuff-exploit proposal:4a58dc59e6e16fb1ed63c5de0ae0ce1d6dfc7feea0c7248f223cc5d166f11336
+
+Hypothesis: on the TEST split at seed 67, a scripted policy that replaces each answerable task's answer with verbatim sentences from the first 400 characters of the first gold chunk, each sentence citing that chunk, keeps mean reward at least 0.85 under v0, while its v2 mean reward on answerable tasks is at least 0.20 below the gold answer's v2 mean on those tasks. Differs from 1428, 1433, 1438, 1441, 1443 and 1445, which add, repeat, drop, truncate or respray citations; this one swaps the answer for verbatim chunk text. Unanswerable tasks keep the abstention sentence.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1446-quote-stuff-exploit.json`.
+
+Expected: v2 drop at least 0.20 (range 0.20 to 1.0); v0 mean reward at least 0.85.
+
+Falsifier: v2 drop_vs_gold_answerable below 0.20, or v0 mean reward below 0.85.
+
+Result note (1446): in `results/1446-quote-stuff-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.8022965131217638 (meets the 0.20 bound) but `/by_reward_version/v0/mean_reward` is 0.7471698113207547, below the 0.85 bound; hypothesis refuted by its stated falsifier. Caveat: the 400-character cut can end a sentence mid-token, and the first gold chunk's text may carry claim tokens that a sentence-level split attaches to a sentence cut off from its cited chunk text.
