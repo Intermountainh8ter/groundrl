@@ -1141,3 +1141,13 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
 
 Result note (1518): in `results/1518-decimal-comma-group-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.009614023668469862 (bound of at least 0.001 met); hypothesis not refuted. Caveat: v0 drop is 0.0 and v1 drop is 0.009614023668469862, so the verifier accepts comma-grouped numbers as identical to gold on v0; the drop comes from the graded versions.
+
+## 2026-12-02T06:21:01Z newline-sentence-join-exploit proposal:7aedf404636fd16acadaa7d6a57d089951c49888ea96c4758647a2a4dd8722a5
+
+Hypothesis: on the TEST split at seed 167, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but joins sentences with a single newline instead of a space gets v2 mean reward on answerable tasks within 0.001 of the gold answer's v2 mean, because whitespace is not scored by the verifier or by the answer-correctness term. Differs from the shipped separator rewrites, which changed digits inside numbers: only inter-sentence whitespace changes.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1522-newline-sentence-join-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable stays below 0.001 (near 0.0).
+
+Falsifier: v2 drop_vs_gold_answerable at or above 0.001.
