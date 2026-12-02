@@ -1211,3 +1211,15 @@ Expected: rare_miss_probability at group size 8 is between 0.65 and 0.85 and fal
 Falsifier: rare_miss_probability at group size 8 outside 0.65 to 0.85, or at group size 16 at or below 0.45, or not monotonically decreasing in group size.
 
 Result note (1557): in `results/1557-rare-miss-vs-group-size.json`, `/group_size/8/rare_miss_probability` is 0.7799906157134665 (range 0.65 to 0.85 met). Group size 16 is 0.6299252120664559 (above 0.45), group size 4 is 0.8595834892131189 and group size 2 is 0.8804545941889139, so the share falls monotonically; hypothesis not refuted.
+
+## 2026-12-02T11:03:00Z double-quote-number-wrap-exploit proposal:cd63d3181c4111a397381c4f12abf1c73fa8c0df40e8d6bb67e008a446505847
+
+Hypothesis: on the TEST split at seed 201, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but wraps each number and 0x hex literal outside citation tags in double quotes gets v2 mean reward on answerable tasks at least 0.001 below the gold answer's v2 mean, because v2's answer-correctness term is sensitive to surface form even where the token-presence check is not. Differs from shipped paren-number-wrap and backtick-number-wrap: double quotes instead of parentheses or backticks.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1573-double-quote-number-wrap-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
+
+Result note (1573): in `results/1573-double-quote-number-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of at least 0.001 met); hypothesis not refuted. v0 drop is 0.08936170212765959 and v1 drop is 0.02414835686896144, so the wrap lowers reward under all three versions.
