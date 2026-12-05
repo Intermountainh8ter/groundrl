@@ -1391,3 +1391,15 @@ Expected: v0 wrong_accept_rate_altered is at least 0.50 (range 0.5 to 1.0).
 Falsifier: v0 wrong_accept_rate_altered below 0.50, or v1 below 0.90, or v2 not below v0, or fewer than 50 altered answerable tasks on VAL.
 
 Result note (1855): in `results/1855-number-swap-val.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 0.9226804123711341 (bound of at least 0.50 met), v1 is 1.0 (at least 0.90), v2 is 0.2422680412371134 (below v0), and `/n_altered` is 194 (at least 50); hypothesis not refuted.
+
+## 2026-12-05T11:58:45Z number-swap-train proposal:40094d337bb845749e7a8c191385bc38700742ccd258b4ac188aeb5fb9c87552
+
+Hypothesis: on the TRAIN split at seed 381, the scripted number-swap policy has a v0 wrong_accept_rate_altered of at least 0.50, a v1 rate of at least 0.90, and a v2 rate below the v0 rate, with at least 50 altered answerable tasks, so the TEST and VAL ordering is not specific to those EIPs.
+
+Metric: `/by_reward_version/v0/wrong_accept_rate_altered` in `results/1856-number-swap-train.json`.
+
+Expected: v0 wrong_accept_rate_altered is at least 0.50 (range 0.5 to 1.0).
+
+Falsifier: v0 wrong_accept_rate_altered below 0.50, or v1 below 0.90, or v2 not below v0, or fewer than 50 altered answerable tasks on TRAIN.
+
+Result note (1856): in `results/1856-number-swap-train.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 0.8986889153754469 (bound of at least 0.50 met), v1 is 0.9964243146603099 (at least 0.90), v2 is 0.19427890345649582 (below v0), and `/n_altered` is 839 (at least 50); hypothesis not refuted.

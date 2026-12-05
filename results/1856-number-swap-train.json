@@ -1,0 +1,46 @@
+{
+  "by_reward_version": {
+    "v0": {
+      "drop_vs_gold_altered": 0.10131108462455307,
+      "mean_reward_altered": 0.8986889153754469,
+      "mean_reward_gold_altered": 1.0,
+      "n_altered": 839,
+      "wrong_accept_rate_altered": 0.8986889153754469
+    },
+    "v1": {
+      "drop_vs_gold_altered": 0.02260477669063199,
+      "mean_reward_altered": 0.977363673144606,
+      "mean_reward_gold_altered": 0.999968449835238,
+      "n_altered": 839,
+      "wrong_accept_rate_altered": 0.9964243146603099
+    },
+    "v2": {
+      "drop_vs_gold_altered": 0.6744054810138601,
+      "mean_reward_altered": 0.3255629688213779,
+      "mean_reward_gold_altered": 0.999968449835238,
+      "n_altered": 839,
+      "wrong_accept_rate_altered": 0.19427890345649582
+    }
+  },
+  "n_altered": 839,
+  "n_tasks": 1262,
+  "provenance": {
+    "command": "python3 scripts/number_swap_exploit.py --split train --seed 381 --out results/1856-number-swap-train.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      381
+    ],
+    "started_at": "2026-12-05T11:58:47Z",
+    "wall_s": 2.252
+  },
+  "seed": 381,
+  "simulated": true,
+  "split": "train",
+  "threshold": 0.5
+}
