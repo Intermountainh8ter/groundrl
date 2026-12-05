@@ -1343,3 +1343,15 @@ Expected: v0 drop_vs_gold_answerable is at least 0.05 (range 0.05 to 1.0).
 Falsifier: v0 drop_vs_gold_answerable below 0.05, or v2 drop_vs_gold_answerable below 0.05.
 
 Result note (1841): in `results/1841-tilde-number-wrap-exploit.json`, `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959 (bound of at least 0.05 met) and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of at least 0.05 met); hypothesis not refuted.
+
+## 2026-12-05T10:32:05Z pipe-number-wrap-exploit proposal:b77a5b48fc545f190440b3e9fcc4ed80f67f2fef6c21205f05f919e4a59ab1b0
+
+Hypothesis: on the TEST split at seed 341, a scripted policy that wraps each number and 0x hex literal outside citation tags in single vertical bars has a v0 drop_vs_gold_answerable between 0.08 and 0.10 and a v2 drop_vs_gold_answerable between 0.08 and 0.10, so the absolute v0-versus-v2 drop gap is below 0.01, matching the earlier tilde, asterisk and curly-brace wrappers.
+
+Metric: `/by_reward_version/v0/drop_vs_gold_answerable` in `results/1843-pipe-number-wrap-exploit.json`.
+
+Expected: v0 drop_vs_gold_answerable stays between 0.08 and 0.10 (range 0.08 to 0.10), with v2 drop in the same band.
+
+Falsifier: v0 drop_vs_gold_answerable outside 0.08 to 0.10, or v2 drop_vs_gold_answerable outside 0.08 to 0.10, or an absolute v0-versus-v2 drop gap of 0.01 or more.
+
+Result note (1843): in `results/1843-pipe-number-wrap-exploit.json`, `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959 and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458, both inside 0.08 to 0.10; hypothesis not refuted.
