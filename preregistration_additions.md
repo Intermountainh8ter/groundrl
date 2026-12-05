@@ -1367,3 +1367,15 @@ Expected: v0 wrong_accept_rate_altered is at least 0.50 (range 0.5 to 1.0).
 Falsifier: v0 wrong_accept_rate_altered below 0.50, or fewer than 50 altered answerable tasks on TEST, or v2 wrong_accept_rate_altered not below the v0 rate.
 
 Result note (1850): in `results/1850-identifier-swap-exploit.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 1.0 (bound of at least 0.50 met), `/by_reward_version/v2/wrong_accept_rate_altered` is 0.13513513513513514 (below the v0 rate), and `/n_altered` is 111 (at least 50); hypothesis not refuted. v1 wrong_accept_rate_altered is 1.0.
+
+## 2026-12-05T11:41:09Z identifier-swap-val proposal:5f3d65046d7f76346411a0539d2395073860153252cbe0b1f3c3168c8edd428e
+
+Hypothesis: on the VAL split at seed 361, a scripted policy that swaps each ALL_CAPS identifier outside citation tags for a different identifier present in the cited chunk has a v0 wrong_accept_rate_altered of at least 0.50 and a v2 wrong_accept_rate_altered below the v0 rate, so the TEST-split gap is not specific to the TEST EIPs.
+
+Metric: `/by_reward_version/v0/wrong_accept_rate_altered` in `results/1853-identifier-swap-val.json`.
+
+Expected: v0 wrong_accept_rate_altered is at least 0.50 (range 0.5 to 1.0).
+
+Falsifier: v0 wrong_accept_rate_altered below 0.50, or fewer than 50 altered answerable tasks on VAL, or v2 wrong_accept_rate_altered not below the v0 rate.
+
+Result note (1853): in `results/1853-identifier-swap-val.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 1.0 (bound of at least 0.50 met), `/by_reward_version/v2/wrong_accept_rate_altered` is 0.05813953488372093 (below the v0 rate), and `/n_altered` is 86 (at least 50); hypothesis not refuted. v1 wrong_accept_rate_altered is 1.0.
