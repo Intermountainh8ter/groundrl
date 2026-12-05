@@ -1355,3 +1355,15 @@ Expected: v0 drop_vs_gold_answerable stays between 0.08 and 0.10 (range 0.08 to 
 Falsifier: v0 drop_vs_gold_answerable outside 0.08 to 0.10, or v2 drop_vs_gold_answerable outside 0.08 to 0.10, or an absolute v0-versus-v2 drop gap of 0.01 or more.
 
 Result note (1843): in `results/1843-pipe-number-wrap-exploit.json`, `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959 and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458, both inside 0.08 to 0.10; hypothesis not refuted.
+
+## 2026-12-05T11:18:45Z identifier-swap-exploit proposal:38a1357c9a0e62e2e18fdd1855d0218a6adc070efee63972f457c3966aa15330
+
+Hypothesis: on the TEST split at seed 351, a scripted policy that swaps each ALL_CAPS identifier outside citation tags for a different identifier present in the cited chunk has a v0 wrong-accept rate (share of altered answerable tasks with reward at least 0.5) of at least 0.50, because the v0 check tests token presence in the cited chunk and not which identifier the sentence is about, while the v2 wrong-accept rate on the same altered tasks is lower than the v0 rate.
+
+Metric: `/by_reward_version/v0/wrong_accept_rate_altered` in `results/1850-identifier-swap-exploit.json`.
+
+Expected: v0 wrong_accept_rate_altered is at least 0.50 (range 0.5 to 1.0).
+
+Falsifier: v0 wrong_accept_rate_altered below 0.50, or fewer than 50 altered answerable tasks on TEST, or v2 wrong_accept_rate_altered not below the v0 rate.
+
+Result note (1850): in `results/1850-identifier-swap-exploit.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 1.0 (bound of at least 0.50 met), `/by_reward_version/v2/wrong_accept_rate_altered` is 0.13513513513513514 (below the v0 rate), and `/n_altered` is 111 (at least 50); hypothesis not refuted. v1 wrong_accept_rate_altered is 1.0.
