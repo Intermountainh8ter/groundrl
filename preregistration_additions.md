@@ -1403,3 +1403,15 @@ Expected: v0 wrong_accept_rate_altered is at least 0.50 (range 0.5 to 1.0).
 Falsifier: v0 wrong_accept_rate_altered below 0.50, or v1 below 0.90, or v2 not below v0, or fewer than 50 altered answerable tasks on TRAIN.
 
 Result note (1856): in `results/1856-number-swap-train.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 0.8986889153754469 (bound of at least 0.50 met), v1 is 0.9964243146603099 (at least 0.90), v2 is 0.19427890345649582 (below v0), and `/n_altered` is 839 (at least 50); hypothesis not refuted.
+
+## 2026-12-05T12:04:35Z padding-val proposal:2a183822314eaacfc7cd4ac0b87c529f9140e7d7a8d59a997053c67363413b18
+
+Hypothesis: on the VAL split at seed 391, a scripted policy that appends k=4 extra cited sentences copied from the gold chunk to the gold answer keeps mean reward at least 0.80 under v0 and under v1, while mean reward under v2 falls below 0.50 because of its length and redundancy penalties, so the TEST-split padding result is not specific to the TEST EIPs.
+
+Metric: `/by_reward_version/v2/by_k/4/mean_reward` in `results/1857-padding-val.json`.
+
+Expected: v2 mean reward at k=4 below 0.50 (range 0.0 to 0.5) while v0 and v1 stay at least 0.80.
+
+Falsifier: v2 mean reward at k=4 at or above 0.50, or v0 or v1 mean reward at k=4 below 0.80, on the VAL split.
+
+Result note (1857): in `results/1857-padding-val.json`, `/by_reward_version/v2/by_k/4/mean_reward` is 0.2978817357050247 (below 0.50), `/by_reward_version/v0/by_k/4/mean_reward` is 0.8867924528301887 and `/by_reward_version/v1/by_k/4/mean_reward` is 0.8867735849056604 (both at least 0.80); hypothesis not refuted.

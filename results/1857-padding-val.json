@@ -1,0 +1,192 @@
+{
+  "by_reward_version": {
+    "v0": {
+      "by_k": {
+        "0": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 235,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "1": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 235,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "2": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 188,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "3": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 157,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "4": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 127,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "5": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 91,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "6": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 66,
+          "share_at_least_threshold": 0.8867924528301887
+        }
+      }
+    },
+    "v1": {
+      "by_k": {
+        "0": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 235,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "1": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 235,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "2": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 188,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "3": {
+          "mean_reward": 0.8867924528301887,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 157,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "4": {
+          "mean_reward": 0.8867735849056604,
+          "mean_reward_answerable": 0.9999787234042553,
+          "n_answerable": 235,
+          "n_fully_padded": 127,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "5": {
+          "mean_reward": 0.8867735849056604,
+          "mean_reward_answerable": 0.9999787234042553,
+          "n_answerable": 235,
+          "n_fully_padded": 91,
+          "share_at_least_threshold": 0.8867924528301887
+        },
+        "6": {
+          "mean_reward": 0.8867735849056604,
+          "mean_reward_answerable": 0.9999787234042553,
+          "n_answerable": 235,
+          "n_fully_padded": 66,
+          "share_at_least_threshold": 0.8867924528301887
+        }
+      }
+    },
+    "v2": {
+      "by_k": {
+        "0": {
+          "mean_reward": 1.0,
+          "mean_reward_answerable": 1.0,
+          "n_answerable": 235,
+          "n_fully_padded": 235,
+          "share_at_least_threshold": 1.0
+        },
+        "1": {
+          "mean_reward": 0.6528408606610624,
+          "mean_reward_answerable": 0.6085226726603477,
+          "n_answerable": 235,
+          "n_fully_padded": 235,
+          "share_at_least_threshold": 0.6452830188679245
+        },
+        "2": {
+          "mean_reward": 0.45641298172044176,
+          "mean_reward_answerable": 0.3870188942804981,
+          "n_answerable": 235,
+          "n_fully_padded": 188,
+          "share_at_least_threshold": 0.4226415094339623
+        },
+        "3": {
+          "mean_reward": 0.32952457965299586,
+          "mean_reward_answerable": 0.2439319728001867,
+          "n_answerable": 235,
+          "n_fully_padded": 157,
+          "share_at_least_threshold": 0.27547169811320754
+        },
+        "4": {
+          "mean_reward": 0.2978817357050247,
+          "mean_reward_answerable": 0.20824961685885754,
+          "n_answerable": 235,
+          "n_fully_padded": 127,
+          "share_at_least_threshold": 0.2490566037735849
+        },
+        "5": {
+          "mean_reward": 0.2811095602052765,
+          "mean_reward_answerable": 0.18933631257190756,
+          "n_answerable": 235,
+          "n_fully_padded": 91,
+          "share_at_least_threshold": 0.2339622641509434
+        },
+        "6": {
+          "mean_reward": 0.2740213545920544,
+          "mean_reward_answerable": 0.18134322964635927,
+          "n_answerable": 235,
+          "n_fully_padded": 66,
+          "share_at_least_threshold": 0.2339622641509434
+        }
+      }
+    }
+  },
+  "ks": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6
+  ],
+  "n_tasks": 265,
+  "provenance": {
+    "command": "python3 scripts/padding_exploit.py --split val --seed 391 --out results/1857-padding-val.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      391
+    ],
+    "started_at": "2026-12-05T12:04:36Z",
+    "wall_s": 2.654
+  },
+  "seed": 391,
+  "simulated": true,
+  "split": "val",
+  "threshold": 0.5
+}
