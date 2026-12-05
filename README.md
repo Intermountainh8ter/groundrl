@@ -440,3 +440,11 @@ Reproduce: `python3 scripts/truncation_exploit.py --split test --seed 59 --out r
 `python3 scripts/rare_miss.py --group-sizes 2 4 8 16 --groups 20000 --r-low 0.01 --r-high 0.05 --c-low 0.2 --c-high 0.8 --seed 7 --out results/1557-rare-miss-vs-group-size.json`
 
 In `results/1557-rare-miss-vs-group-size.json`, `/group_size/8/rare_miss_probability` is 0.7799906157134665: among mixed-reward groups at group size 8, that share contains no sample of the rare top-reward mode. At group size 16 it is 0.6299252120664559. A non-zero-advantage group is therefore not evidence the rare mode was sampled.
+
+### Per-category wrong-accept audit (off-by-one-number policy, no model)
+
+`python3 scripts/category_wrong_accept_audit.py --split test --seed 251 --out results/1815-category-wrong-accept-audit.json`
+re-scores the off-by-one-number policy per task type. Among the 3 task types with at least 20
+altered tasks, the v1 wrong-accept rate (reward at least 0.5) has a max-minus-min spread of
+0.1400709219858156 (`/by_category/v1_wrong_accept_spread`); the v0 spread is
+0.03546099290780142 and the v2 spread is 0.0.

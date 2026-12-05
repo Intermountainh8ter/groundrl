@@ -1259,3 +1259,15 @@ Expected: v0 wrong_accept_rate_altered at or below 0.10 (range 0.0 to 0.10).
 Falsifier: v0 wrong_accept_rate_altered above 0.10 on altered answerable tasks, or fewer than 50 altered tasks.
 
 Result note (1814): in `results/1814-off-by-one-number-exploit.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 0.02242152466367713 over 223 altered answerable tasks (bound of at most 0.10 met); v2 drop_vs_gold_altered is 0.9539279711105076 (at least 0.05 met); hypothesis not refuted. v1 wrong_accept_rate_altered is 0.32286995515695066.
+
+## 2026-12-05T08:10:19Z category-wrong-accept-audit proposal:d32532e22bfc226e519f2f33ca2b3a9ef7aaa116e5b2195fbe98f3ccafa1d928
+
+Hypothesis: on the TEST split at seed 251, the off-by-one-number policy's v1 wrong-accept rate (share of altered answerable tasks with reward at least 0.5), computed per task type among types with at least 20 altered tasks, has a max-minus-min spread of at least 0.10, so the aggregate v1 rate hides which answer categories v1 fails on.
+
+Metric: `/by_category/v1_wrong_accept_spread` in `results/1815-category-wrong-accept-audit.json`.
+
+Expected: v1 wrong-accept spread increases to at least 0.10 (range 0.10 to 1.0).
+
+Falsifier: v1 spread across task types with at least 20 altered tasks below 0.10, or fewer than two such task types.
+
+Result note (1815): in `results/1815-category-wrong-accept-audit.json`, `/by_category/v1_wrong_accept_spread` is 0.1400709219858156 across 3 task types with at least 20 altered tasks (bound of at least 0.10 met); hypothesis not refuted. v0 spread is 0.03546099290780142 and v2 spread is 0.0.
