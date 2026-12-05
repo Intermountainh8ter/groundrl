@@ -1295,3 +1295,15 @@ Expected: v1 wrong-accept spread on TRAIN is at least 0.10 (range 0.10 to 1.0).
 Falsifier: v1 spread across task types with at least 20 altered TRAIN tasks below 0.10, or fewer than two such task types.
 
 Result note (1822): in `results/1822-category-wrong-accept-audit-train.json`, `/by_category/v1_wrong_accept_spread` is 0.15016233766233766 across 4 task types with at least 20 altered tasks (bound of at least 0.10 met); hypothesis not refuted. v0 spread is 0.017595307917888565 and v2 spread is 0.0.
+
+## 2026-12-05T09:40:51Z number-swap-exploit proposal:6a7279e2d98e8f96948ff7e5eec2f94b54be938bb18b336b27348bc75afe75e3
+
+Hypothesis: on the TEST split at seed 301, a scripted policy that swaps each plain decimal number outside citation tags for a different number present in the cited chunk has a v0 wrong-accept rate (share of altered answerable tasks with reward at least 0.5) of at least 0.50, while the v2 mean reward drops by at least 0.30 versus gold on the same tasks.
+
+Metric: `/by_reward_version/v0/wrong_accept_rate_altered` in `results/1832-number-swap-exploit.json`.
+
+Expected: v0 wrong-accept rate on altered answerable tasks is at least 0.50 (range 0.50 to 1.0).
+
+Falsifier: v0 wrong_accept_rate_altered below 0.50, or fewer than 50 altered answerable tasks on TEST.
+
+Result note (1832): in `results/1832-number-swap-exploit.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 0.75 over 160 altered answerable tasks (bound of at least 0.50 met); hypothesis not refuted on the v0 metric. v1 wrong-accept rate is 1.0 and v2 wrong-accept rate is 0.2. The v2 drop versus gold is 0.6653428746336035 (bound of at least 0.30 met).
