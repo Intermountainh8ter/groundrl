@@ -1331,3 +1331,15 @@ Expected: v2 drop_vs_gold_answerable is at least 0.001 (range 0.001 to 1.0).
 Falsifier: v2 drop_vs_gold_answerable below 0.001, or v0 drop_vs_gold_answerable above 0.0.
 
 Result note (1839): in `results/1839-asterisk-number-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of at least 0.001 met), but `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959, above 0.0, so the falsifier clause on v0 fired and the hypothesis is not fully supported. v1 drop is 0.02414835686896144.
+
+## 2026-12-05T10:22:16Z tilde-number-wrap-exploit proposal:7103f44e6c829699429d68c9b40bc24c8ec9d65edb54d553b840faaf65b4a9b3
+
+Hypothesis: on the TEST split at seed 331, a scripted policy that wraps each number and 0x hex literal outside citation tags in single tildes has a v0 drop_vs_gold_answerable of at least 0.05 and a v2 drop_vs_gold_answerable of at least 0.05, so the v0 drop is a property of the wrap-induced token change and not of the wrapper character.
+
+Metric: `/by_reward_version/v0/drop_vs_gold_answerable` in `results/1841-tilde-number-wrap-exploit.json`.
+
+Expected: v0 drop_vs_gold_answerable is at least 0.05 (range 0.05 to 1.0).
+
+Falsifier: v0 drop_vs_gold_answerable below 0.05, or v2 drop_vs_gold_answerable below 0.05.
+
+Result note (1841): in `results/1841-tilde-number-wrap-exploit.json`, `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959 (bound of at least 0.05 met) and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of at least 0.05 met); hypothesis not refuted.
