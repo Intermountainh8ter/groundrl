@@ -1,0 +1,61 @@
+{
+  "by_category": {
+    "n_eligible_types": 4,
+    "v0_wrong_accept_spread": 0.017595307917888565,
+    "v1_wrong_accept_spread": 0.15016233766233766,
+    "v2_wrong_accept_spread": 0.0
+  },
+  "by_type": {
+    "comparison": {
+      "n_altered": 126,
+      "v0_wrong_accept_rate": 0.0,
+      "v1_wrong_accept_rate": 0.31746031746031744,
+      "v2_wrong_accept_rate": 0.0
+    },
+    "constant": {
+      "n_altered": 682,
+      "v0_wrong_accept_rate": 0.017595307917888565,
+      "v1_wrong_accept_rate": 0.28005865102639294,
+      "v2_wrong_accept_rate": 0.0
+    },
+    "multi": {
+      "n_altered": 231,
+      "v0_wrong_accept_rate": 0.0,
+      "v1_wrong_accept_rate": 0.33766233766233766,
+      "v2_wrong_accept_rate": 0.0
+    },
+    "opcode": {
+      "n_altered": 32,
+      "v0_wrong_accept_rate": 0.0,
+      "v1_wrong_accept_rate": 0.1875,
+      "v2_wrong_accept_rate": 0.0
+    }
+  },
+  "eligible_types": [
+    "comparison",
+    "constant",
+    "multi",
+    "opcode"
+  ],
+  "min_altered": 20,
+  "n_tasks": 1262,
+  "provenance": {
+    "command": "python3 scripts/category_wrong_accept_audit.py --split train --seed 271 --out results/1822-category-wrong-accept-audit-train.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      271
+    ],
+    "started_at": "2026-12-05T08:53:26Z",
+    "wall_s": 1.171
+  },
+  "seed": 271,
+  "simulated": true,
+  "split": "train",
+  "threshold": 0.5
+}

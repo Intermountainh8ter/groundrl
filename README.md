@@ -448,3 +448,9 @@ re-scores the off-by-one-number policy per task type. Among the 3 task types wit
 altered tasks, the v1 wrong-accept rate (reward at least 0.5) has a max-minus-min spread of
 0.1400709219858156 (`/by_category/v1_wrong_accept_spread`); the v0 spread is
 0.03546099290780142 and the v2 spread is 0.0.
+
+On the TRAIN split (`python3 scripts/category_wrong_accept_audit.py --split train --seed 271 --out results/1822-category-wrong-accept-audit-train.json`)
+the v1 spread is 0.15016233766233766 across 4 eligible task types
+(`/by_category/v1_wrong_accept_spread`); the v0 spread is 0.017595307917888565 and the v2 spread
+is 0.0. The VAL run (seed 261, `results/1820-category-wrong-accept-audit-val.json`) gave
+0.09686888454011744.
