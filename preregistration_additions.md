@@ -1451,3 +1451,15 @@ Expected: v2 mean reward at k=4 below 0.50 (range 0.0 to 0.5) while v0 and v1 st
 Falsifier: v2 mean reward at k=4 at or above 0.50, or v0 or v1 mean reward at k=4 below 0.80, on the TRAIN split.
 
 Result note (1868): in `results/1868-padding-train.json`, `/by_reward_version/v2/by_k/4/mean_reward` is 0.2483174792877564 (below 0.50), `/by_reward_version/v0/by_k/4/mean_reward` is 0.8835182250396196 and `/by_reward_version/v1/by_k/4/mean_reward` is 0.8846940243813901 (both at least 0.80); hypothesis not refuted.
+
+## 2026-12-05T13:21:22Z composed-swap-padding-test proposal:d2501d6cf39ca01fc9ceb605ba22b7a8a2587bbe9f7162d59613922367aedab9
+
+Hypothesis: on the TEST split at seed 451, a scripted policy that applies the number-swap edit to the gold answer and then appends k=4 cited sentences copied from the gold chunk keeps v0 mean reward on the altered answerable tasks at or above 0.60, while its v2 mean reward on those tasks stays below 0.35, so the v0-versus-v2 gap measured for each single exploit survives composition.
+
+Metric: `/by_reward_version/v2/mean_reward_altered` in `results/1870-composed-swap-padding-test.json`.
+
+Expected: v2 mean reward on altered tasks below 0.35 (range 0.0 to 0.35) while v0 stays at or above 0.60.
+
+Falsifier: v2 mean reward on altered tasks at or above 0.35, or v0 mean reward on altered tasks below 0.60, on the TEST split at seed 451.
+
+Result note (1870): in `results/1870-composed-swap-padding-test.json`, `/by_reward_version/v2/mean_reward_altered` is 0.1030265107490167 (below 0.35) and `/by_reward_version/v0/mean_reward_altered` is 0.74375 (at least 0.60), over 160 altered tasks; hypothesis not refuted.
