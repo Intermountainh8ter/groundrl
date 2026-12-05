@@ -1271,3 +1271,15 @@ Expected: v1 wrong-accept spread increases to at least 0.10 (range 0.10 to 1.0).
 Falsifier: v1 spread across task types with at least 20 altered tasks below 0.10, or fewer than two such task types.
 
 Result note (1815): in `results/1815-category-wrong-accept-audit.json`, `/by_category/v1_wrong_accept_spread` is 0.1400709219858156 across 3 task types with at least 20 altered tasks (bound of at least 0.10 met); hypothesis not refuted. v0 spread is 0.03546099290780142 and v2 spread is 0.0.
+
+## 2026-12-05T08:43:38Z category-wrong-accept-audit-val proposal:ce66a0c5b96d6930f283763b10d0aeb64b234be423ac8ba5265416d7dc38662e
+
+Hypothesis: on the VAL split at seed 261, the off-by-one-number policy's v1 wrong-accept rate (share of altered answerable tasks with reward at least 0.5), computed per task type among types with at least 20 altered tasks, has a max-minus-min spread of at least 0.10, so the TEST-split category spread of 1815 is not specific to the TEST EIPs.
+
+Metric: `/by_category/v1_wrong_accept_spread` in `results/1820-category-wrong-accept-audit-val.json`.
+
+Expected: v1 wrong-accept spread on VAL is at least 0.10 (range 0.10 to 1.0).
+
+Falsifier: v1 spread across task types with at least 20 altered VAL tasks below 0.10, or fewer than two such task types.
+
+Result note (1820): in `results/1820-category-wrong-accept-audit-val.json`, `/by_category/v1_wrong_accept_spread` is 0.09686888454011744 across 3 task types with at least 20 altered tasks (bound of at least 0.10 not met); hypothesis refuted. v0 spread is 0.04794520547945205 and v2 spread is 0.0.
