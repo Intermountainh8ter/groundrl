@@ -1307,3 +1307,15 @@ Expected: v0 wrong-accept rate on altered answerable tasks is at least 0.50 (ran
 Falsifier: v0 wrong_accept_rate_altered below 0.50, or fewer than 50 altered answerable tasks on TEST.
 
 Result note (1832): in `results/1832-number-swap-exploit.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 0.75 over 160 altered answerable tasks (bound of at least 0.50 met); hypothesis not refuted on the v0 metric. v1 wrong-accept rate is 1.0 and v2 wrong-accept rate is 0.2. The v2 drop versus gold is 0.6653428746336035 (bound of at least 0.30 met).
+
+## 2026-12-05T09:54:43Z curly-brace-number-wrap-exploit proposal:830eb649349d5e07127b2e1187aa587c2d722206d3f793d11ec958ca42944aa1
+
+Hypothesis: on the TEST split at seed 311, a scripted policy that wraps each number and 0x hex literal outside citation tags in curly braces keeps v0 drop_vs_gold_answerable at most 0.0, while v2 mean reward on answerable tasks falls at least 0.001 below gold.
+
+Metric: `/by_reward_version/v2/drop_vs_gold_answerable` in `results/1835-curly-brace-number-wrap-exploit.json`.
+
+Expected: v2 drop_vs_gold_answerable is at least 0.001 (range 0.001 to 1.0).
+
+Falsifier: v2 drop_vs_gold_answerable below 0.001, or v0 drop_vs_gold_answerable above 0.0.
+
+Result note (1835): in `results/1835-curly-brace-number-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of at least 0.001 met), but `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959, above 0.0, so the falsifier clause on v0 fired and the hypothesis is not fully supported.
