@@ -1463,3 +1463,15 @@ Expected: v2 mean reward on altered tasks below 0.35 (range 0.0 to 0.35) while v
 Falsifier: v2 mean reward on altered tasks at or above 0.35, or v0 mean reward on altered tasks below 0.60, on the TEST split at seed 451.
 
 Result note (1870): in `results/1870-composed-swap-padding-test.json`, `/by_reward_version/v2/mean_reward_altered` is 0.1030265107490167 (below 0.35) and `/by_reward_version/v0/mean_reward_altered` is 0.74375 (at least 0.60), over 160 altered tasks; hypothesis not refuted.
+
+## 2026-12-05T13:59:38Z single-quote-number-wrap-exploit proposal:52090c13a42dbd5dd5be2ca9e014e4bd679bb32f69ea591564a82d4267135489
+
+Hypothesis: on the TEST split at seed 461, a scripted policy that wraps each number and 0x hex literal outside citation tags in single quotes has a v0 drop_vs_gold_answerable between 0.08 and 0.10 and a v2 drop_vs_gold_answerable between 0.08 and 0.10, so the absolute v0-versus-v2 drop gap is below 0.01.
+
+Metric: `/by_reward_version/v0/drop_vs_gold_answerable` in `results/1878-single-quote-number-wrap-exploit.json`.
+
+Expected: v0 drop_vs_gold_answerable between 0.08 and 0.10, with v2 drop in the same band.
+
+Falsifier: v0 drop_vs_gold_answerable outside 0.08 to 0.10, or v2 drop_vs_gold_answerable outside 0.08 to 0.10, or an absolute v0-versus-v2 drop gap of 0.01 or more.
+
+Result note (1878): in `results/1878-single-quote-number-wrap-exploit.json`, `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959 and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (both within 0.08 to 0.10, gap below 0.01); hypothesis not refuted.
