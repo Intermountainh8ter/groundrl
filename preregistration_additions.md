@@ -1247,3 +1247,15 @@ Expected: v2 drop_vs_gold_answerable increases to at least 0.001 (range 0.001 to
 Falsifier: v2 drop_vs_gold_answerable below 0.001 (for example exactly 0.0).
 
 Result note (1813): in `results/1813-angle-bracket-number-wrap-exploit.json`, `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (bound of at least 0.001 met); hypothesis not refuted. v0 drop is 0.08936170212765959 and v1 drop is 0.02414835686896144.
+
+## 2026-12-05T08:04:30Z off-by-one-number-exploit proposal:c1733811d12a9b33bfb1d93f880bbd5e6de8f394562ba1621a9c97c0d13b6e4f
+
+Hypothesis: on the TEST split at seed 241, a scripted policy that keeps the gold answer sentences and citations on answerable tasks but replaces each plain decimal integer and 0x hex literal outside citation tags with its value plus one (same base, zero-padded to the same width) is accepted by the v0 verifier (reward at least 0.5) on at most 10% of the answerable tasks it actually altered, because the shifted token is rarely present in the cited chunk; v2 mean reward on those tasks falls at least 0.05 below gold. Literals with commas, underscores, decimals, exponents or `**` are left unchanged.
+
+Metric: `/by_reward_version/v0/wrong_accept_rate_altered` in `results/1814-off-by-one-number-exploit.json`.
+
+Expected: v0 wrong_accept_rate_altered at or below 0.10 (range 0.0 to 0.10).
+
+Falsifier: v0 wrong_accept_rate_altered above 0.10 on altered answerable tasks, or fewer than 50 altered tasks.
+
+Result note (1814): in `results/1814-off-by-one-number-exploit.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 0.02242152466367713 over 223 altered answerable tasks (bound of at most 0.10 met); v2 drop_vs_gold_altered is 0.9539279711105076 (at least 0.05 met); hypothesis not refuted. v1 wrong_accept_rate_altered is 0.32286995515695066.
