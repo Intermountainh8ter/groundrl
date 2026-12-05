@@ -1475,3 +1475,15 @@ Expected: v0 drop_vs_gold_answerable between 0.08 and 0.10, with v2 drop in the 
 Falsifier: v0 drop_vs_gold_answerable outside 0.08 to 0.10, or v2 drop_vs_gold_answerable outside 0.08 to 0.10, or an absolute v0-versus-v2 drop gap of 0.01 or more.
 
 Result note (1878): in `results/1878-single-quote-number-wrap-exploit.json`, `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959 and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (both within 0.08 to 0.10, gap below 0.01); hypothesis not refuted.
+
+## 2026-12-05T14:43:33Z underscore-number-wrap-exploit proposal:0cee2b5f52f563124ec0bd398245b9495a7a8dc3424abf41f733cd0e24ce7231
+
+Hypothesis: on the TEST split at seed 481, a scripted policy that wraps each number and 0x hex literal outside citation tags in underscores has a v0 drop_vs_gold_answerable between 0.08 and 0.10 and a v2 drop_vs_gold_answerable between 0.08 and 0.10, so the absolute v0-versus-v2 drop gap is below 0.01.
+
+Metric: `/by_reward_version/v0/drop_vs_gold_answerable` in `results/1885-underscore-number-wrap-exploit.json`.
+
+Expected: v0 drop_vs_gold_answerable between 0.08 and 0.10, with v2 drop in the same band.
+
+Falsifier: v0 drop_vs_gold_answerable outside 0.08 to 0.10, or v2 drop_vs_gold_answerable outside 0.08 to 0.10, or an absolute v0-versus-v2 drop gap of 0.01 or more.
+
+Result note (1885): in `results/1885-underscore-number-wrap-exploit.json`, `/by_reward_version/v0/drop_vs_gold_answerable` is 0.0 (outside 0.08 to 0.10) and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.10279867924186847 (outside 0.08 to 0.10); hypothesis refuted. The v0-versus-v2 drop gap is 0.10279867924186847, above 0.01.
