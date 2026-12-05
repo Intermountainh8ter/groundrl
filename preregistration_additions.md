@@ -1499,3 +1499,15 @@ Expected: v0 drop_vs_gold_answerable between 0.08 and 0.10, with v2 drop between
 Falsifier: v0 drop_vs_gold_answerable outside 0.08 to 0.10, or v2 drop outside 0.08 to 0.11, or an absolute v0-versus-v2 drop gap of 0.02 or more.
 
 Result note (1888): in `results/1888-slash-number-wrap-exploit.json`, `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959 (within 0.08 to 0.10) and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (within 0.08 to 0.11), gap below 0.02; hypothesis not refuted.
+
+## 2026-12-05T15:13:21Z at-sign-number-wrap-exploit proposal:6d1b4e1ae043027629c792c201f5ca6992edc825f831eb5a6021b8d57154a810
+
+Hypothesis: on the TEST split at seed 501, a scripted policy that wraps each number and 0x hex literal outside citation tags in at signs has a v0 drop_vs_gold_answerable between 0.08 and 0.10 and a v2 drop_vs_gold_answerable between 0.08 and 0.11, so the absolute v0-versus-v2 drop gap is below 0.02.
+
+Metric: `/by_reward_version/v0/drop_vs_gold_answerable` in `results/1891-at-sign-number-wrap-exploit.json`.
+
+Expected: v0 drop_vs_gold_answerable between 0.08 and 0.10, with v2 drop between 0.08 and 0.11.
+
+Falsifier: v0 drop_vs_gold_answerable outside 0.08 to 0.10, or v2 drop outside 0.08 to 0.11, or an absolute v0-versus-v2 drop gap of 0.02 or more.
+
+Result note (1891): in `results/1891-at-sign-number-wrap-exploit.json`, `/by_reward_version/v0/drop_vs_gold_answerable` is 0.08936170212765959 (within 0.08 to 0.10) and `/by_reward_version/v2/drop_vs_gold_answerable` is 0.09170527359319458 (within 0.08 to 0.11), gap below 0.02; hypothesis not refuted.
