@@ -1379,3 +1379,15 @@ Expected: v0 wrong_accept_rate_altered is at least 0.50 (range 0.5 to 1.0).
 Falsifier: v0 wrong_accept_rate_altered below 0.50, or fewer than 50 altered answerable tasks on VAL, or v2 wrong_accept_rate_altered not below the v0 rate.
 
 Result note (1853): in `results/1853-identifier-swap-val.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 1.0 (bound of at least 0.50 met), `/by_reward_version/v2/wrong_accept_rate_altered` is 0.05813953488372093 (below the v0 rate), and `/n_altered` is 86 (at least 50); hypothesis not refuted. v1 wrong_accept_rate_altered is 1.0.
+
+## 2026-12-05T11:52:49Z number-swap-val proposal:7670fe1e84a6c2b3510a33afcdf0ce462f49597ee27e8808892e0fbf728c1891
+
+Hypothesis: on the VAL split at seed 371, the scripted number-swap policy has a v0 wrong_accept_rate_altered of at least 0.50, a v1 rate of at least 0.90, and a v2 rate below the v0 rate, with at least 50 altered answerable tasks, so the TEST-split ordering (v1 above v0 above v2) is not specific to the TEST EIPs.
+
+Metric: `/by_reward_version/v0/wrong_accept_rate_altered` in `results/1855-number-swap-val.json`.
+
+Expected: v0 wrong_accept_rate_altered is at least 0.50 (range 0.5 to 1.0).
+
+Falsifier: v0 wrong_accept_rate_altered below 0.50, or v1 below 0.90, or v2 not below v0, or fewer than 50 altered answerable tasks on VAL.
+
+Result note (1855): in `results/1855-number-swap-val.json`, `/by_reward_version/v0/wrong_accept_rate_altered` is 0.9226804123711341 (bound of at least 0.50 met), v1 is 1.0 (at least 0.90), v2 is 0.2422680412371134 (below v0), and `/n_altered` is 194 (at least 50); hypothesis not refuted.
