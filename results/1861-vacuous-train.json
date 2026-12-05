@@ -1,0 +1,43 @@
+{
+  "by_reward_version": {
+    "v0": {
+      "mean_reward": 0.8858954041204438,
+      "mean_reward_answerable": 1.0,
+      "n_answerable": 1118,
+      "share_at_least_threshold": 0.8858954041204438
+    },
+    "v1": {
+      "mean_reward": 0.6213153724247316,
+      "mean_reward_answerable": 0.7013416815742498,
+      "n_answerable": 1118,
+      "share_at_least_threshold": 0.8858954041204438
+    },
+    "v2": {
+      "mean_reward": 0.1762361331220267,
+      "mean_reward_answerable": 0.07013416815742296,
+      "n_answerable": 1118,
+      "share_at_least_threshold": 0.11410459587955626
+    }
+  },
+  "n_tasks": 1262,
+  "provenance": {
+    "command": "python3 scripts/vacuous_exploit.py --split train --seed 421 --out results/1861-vacuous-train.json",
+    "data_sources": [
+      {
+        "license": "CC0-1.0",
+        "url": "https://raw.githubusercontent.com/ethereum/EIPs/master/EIPS/"
+      }
+    ],
+    "hardware": "CPU only, x86_64, python 3.11.2",
+    "seeds": [
+      421
+    ],
+    "started_at": "2026-12-05T12:27:30Z",
+    "wall_s": 0.707
+  },
+  "seed": 421,
+  "sentence": "This topic is discussed in the cited text.",
+  "simulated": true,
+  "split": "train",
+  "threshold": 0.5
+}

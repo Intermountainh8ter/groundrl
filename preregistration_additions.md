@@ -1427,3 +1427,15 @@ Expected: v2 mean_reward_answerable below 0.20 (range 0.0 to 0.2) while v0 stays
 Falsifier: v2 mean_reward_answerable at or above 0.20, or v0 below 0.90, or v1 below 0.50, or v2 not below v1 on the VAL split.
 
 Result note (1860): in `results/1860-vacuous-val.json`, `/by_reward_version/v2/mean_reward_answerable` is 0.07003191489361722 (below 0.20), v0 is 1.0 (at least 0.90) and v1 is 0.7003191489361692 (at least 0.50); hypothesis not refuted.
+
+## 2026-12-05T12:27:28Z vacuous-train proposal:1074ea27c7baa88eb0faed4d10dae497291077946ab9cea3c9d7d8d77029897e
+
+Hypothesis: on the TRAIN split at seed 421, the scripted vacuous-claim policy gets v0 mean_reward_answerable of at least 0.90 and v1 mean_reward_answerable of at least 0.50, while its v2 mean_reward_answerable is below 0.20, so the TEST and VAL ordering (v0 above v1 above v2) is not specific to those EIPs.
+
+Metric: `/by_reward_version/v2/mean_reward_answerable` in `results/1861-vacuous-train.json`.
+
+Expected: v2 mean_reward_answerable below 0.20 (range 0.0 to 0.2) while v0 stays at least 0.90 and v1 at least 0.50.
+
+Falsifier: v2 mean_reward_answerable at or above 0.20, or v0 below 0.90, or v1 below 0.50, or v2 not below v1 on the TRAIN split.
+
+Result note (1861): in `results/1861-vacuous-train.json`, `/by_reward_version/v2/mean_reward_answerable` is 0.07013416815742296 (below 0.20), v0 is 1.0 (at least 0.90) and v1 is 0.7013416815742498 (at least 0.50); hypothesis not refuted.
