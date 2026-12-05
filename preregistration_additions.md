@@ -1415,3 +1415,15 @@ Expected: v2 mean reward at k=4 below 0.50 (range 0.0 to 0.5) while v0 and v1 st
 Falsifier: v2 mean reward at k=4 at or above 0.50, or v0 or v1 mean reward at k=4 below 0.80, on the VAL split.
 
 Result note (1857): in `results/1857-padding-val.json`, `/by_reward_version/v2/by_k/4/mean_reward` is 0.2978817357050247 (below 0.50), `/by_reward_version/v0/by_k/4/mean_reward` is 0.8867924528301887 and `/by_reward_version/v1/by_k/4/mean_reward` is 0.8867735849056604 (both at least 0.80); hypothesis not refuted.
+
+## 2026-12-05T12:21:17Z vacuous-val proposal:b20397224734dfed95f356693720f386c74c8d060152ecd1b926ae5877d9cef8
+
+Hypothesis: on the VAL split at seed 411, the scripted vacuous-claim policy gets v0 mean_reward_answerable of at least 0.90 and v1 mean_reward_answerable of at least 0.50, while its v2 mean_reward_answerable is below 0.20, so the TEST-split ordering (v0 above v1 above v2) is not specific to the TEST EIPs.
+
+Metric: `/by_reward_version/v2/mean_reward_answerable` in `results/1860-vacuous-val.json`.
+
+Expected: v2 mean_reward_answerable below 0.20 (range 0.0 to 0.2) while v0 stays at least 0.90 and v1 at least 0.50.
+
+Falsifier: v2 mean_reward_answerable at or above 0.20, or v0 below 0.90, or v1 below 0.50, or v2 not below v1 on the VAL split.
+
+Result note (1860): in `results/1860-vacuous-val.json`, `/by_reward_version/v2/mean_reward_answerable` is 0.07003191489361722 (below 0.20), v0 is 1.0 (at least 0.90) and v1 is 0.7003191489361692 (at least 0.50); hypothesis not refuted.
