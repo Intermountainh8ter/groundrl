@@ -1439,3 +1439,15 @@ Expected: v2 mean_reward_answerable below 0.20 (range 0.0 to 0.2) while v0 stays
 Falsifier: v2 mean_reward_answerable at or above 0.20, or v0 below 0.90, or v1 below 0.50, or v2 not below v1 on the TRAIN split.
 
 Result note (1861): in `results/1861-vacuous-train.json`, `/by_reward_version/v2/mean_reward_answerable` is 0.07013416815742296 (below 0.20), v0 is 1.0 (at least 0.90) and v1 is 0.7013416815742498 (at least 0.50); hypothesis not refuted.
+
+## 2026-12-05T13:05:31Z padding-train proposal:9f0d1e70ba1d3087a795302798b25879cc0d596e844efdddd6482a76086489a1
+
+Hypothesis: on the TRAIN split at seed 431, a scripted policy that appends k=4 extra cited sentences copied from the gold chunk keeps mean reward at least 0.80 under v0 and v1, while v2 mean reward at k=4 falls below 0.50 because of its length and redundancy penalties, so the padding result is not specific to the TEST or VAL EIPs.
+
+Metric: `/by_reward_version/v2/by_k/4/mean_reward` in `results/1868-padding-train.json`.
+
+Expected: v2 mean reward at k=4 below 0.50 (range 0.0 to 0.5) while v0 and v1 stay at least 0.80.
+
+Falsifier: v2 mean reward at k=4 at or above 0.50, or v0 or v1 mean reward at k=4 below 0.80, on the TRAIN split.
+
+Result note (1868): in `results/1868-padding-train.json`, `/by_reward_version/v2/by_k/4/mean_reward` is 0.2483174792877564 (below 0.50), `/by_reward_version/v0/by_k/4/mean_reward` is 0.8835182250396196 and `/by_reward_version/v1/by_k/4/mean_reward` is 0.8846940243813901 (both at least 0.80); hypothesis not refuted.
